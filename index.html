@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 九州 × 關西 11 日自由行｜7 人旅伴專屬手冊</title>
+
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            indigoDeep: '#1A2744',
+            champagne: '#D8B46C',
+            brick: '#C84B31',
+            matcha: '#3F6A52',
+            amberMeal: '#D97706',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(26, 39, 68, 0.06), 0 2px 6px -1px rgba(26, 39, 68, 0.03)',
+            'card-hover': '0 14px 30px -6px rgba(26, 39, 68, 0.10), 0 4px 12px -2px rgba(26, 39, 68, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 和紙米白質感底色 */
+    body {
+      background-color: #FAF8F5;
+      color: #1A2744;
+      background-image: radial-gradient(rgba(26, 39, 68, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 深靛藍漸層 Hero 區 */
+    .hero-gradient {
+      background: linear-gradient(135deg, #121C33 0%, #1A2744 52%, #24375E 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-gradient::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 88% 18%, rgba(216, 180, 108, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 10% 88%, rgba(200, 75, 49, 0.14) 0%, transparent 42%);
+      pointer-events: none;
+    }
+
+    /* 精品登機證風格出發倒數卡（香檳金微光邊框＋深靛藍玻璃擬態） */
+    .boarding-countdown {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(26, 39, 68, 0.65) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 180, 108, 0.55);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45), 0 0 24px rgba(216, 180, 108, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    @keyframes pulseGold {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 180, 108, 0.75); }
+      50% { opacity: 0.7; transform: scale(1.15); box-shadow: 0 0 0 6px rgba(216, 180, 108, 0); }
+    }
+    .live-dot { animation: pulseGold 2s infinite; }
+
+    /* 精簡時間表模式 */
+    .compact-mode .spot-detail-grid,
+    .compact-mode .spot-tip-box {
+      display: none !important;
+    }
+    .compact-mode .spot-card {
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+
+    /* 實體折價券左側虛線感 */
+    .coupon-ticket {
+      position: relative;
+    }
+
+    /* 錨點吸頂偏移 */
+    .day-section { scroll-margin-top: 150px; }
+    @media (min-width: 768px) {
+      .day-section { scroll-margin-top: 130px; }
+    }
+
+    /* 列印成 PDF 最佳化 */
+    @media print {
+      body { background: #FFFFFF !important; background-image: none !important; color: #000 !important; }
+      .hero-gradient { background: #1A2744 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #main-tabs-nav, #itinerary-toolbar, #back-to-top, .print-hide, .map-btn { display: none !important; }
+      #tab-itinerary { display: block !important; }
+      #tab-weather, #tab-coupons, #tab-packing { display: none !important; }
+      #alerts-drawer-body { display: block !important; }
+      .day-section { break-inside: avoid-page; margin-bottom: 1.2rem !important; }
+      .spot-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-indigoDeep">
+
+  <!-- ==================== HERO 頂部深靛藍漸層視覺 ＋ 質感出發倒數卡 ==================== -->
+  <header id="top" class="hero-gradient text-white border-b border-champagne/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-8 sm:pt-11 sm:pb-11 relative z-10">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <!-- 左側：雜誌主標題與重點標籤 -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-champagne/40 text-xs font-semibold tracking-wider text-champagne">
+              <span class="w-2 h-2 rounded-full bg-brick"></span>
+              <span>TRAVEL MAGAZINE · 7 人深度旅遊手冊</span>
+            </div>
+            <button onclick="window.print()" class="print-hide inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition">
+              <span>🖨️ 列印 / 存 PDF</span>
+            </button>
+          </div>
+
+          <div>
+            <h1 class="font-serif text-3xl sm:text-4xl xl:text-[2.8rem] font-black tracking-tight text-white leading-[1.2] mb-2.5">
+              2027 九州 <span class="text-champagne font-semibold">×</span> 關西<br class="sm:hidden"> 11 日自由行
+            </h1>
+            <p class="text-sm sm:text-base text-slate-200 font-medium leading-relaxed">
+              2027/02/07（日）— 02/17（三）・7 人深度旅遊手冊<span class="inline-block ml-1.5 px-2.5 py-0.5 rounded-full bg-champagne/20 text-champagne border border-champagne/40 text-xs font-bold">原則 08:30–09:00 輕鬆出門</span>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-amber-200 border border-white/15">✨ 11 天 10 夜實測校正</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-sky-200 border border-white/15">⛴️ 名門大洋渡輪夜航</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-rose-200 border border-white/15">🎢 USJ 環球影城</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-emerald-200 border border-white/15">👘 祇園和服 × 清水寺</span>
+          </div>
+        </div>
+
+        <!-- 右側：精品登機證風格「即時出發倒數卡」 -->
+        <div class="lg:col-span-5">
+          <div class="boarding-countdown rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="live-dot w-2.5 h-2.5 rounded-full bg-champagne inline-block shrink-0"></span>
+                <span class="text-[11px] sm:text-xs font-bold tracking-widest text-champagne uppercase">BOARDING COUNTDOWN</span>
+              </div>
+              <span class="text-[11px] font-medium text-white/80 tabular-nums bg-white/10 px-2 py-0.5 rounded-md border border-white/15">2027.02.07 00:00 (UTC+8)</span>
+            </div>
+
+            <div class="text-xs text-slate-200/90 mb-3 font-medium">距離桃園機場出發還剩</div>
+
+            <!-- 4 格大字數字塊 -->
+            <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-2.5 mb-4">
+              <div class="bg-indigoDeep/70 border border-champagne/30 rounded-xl py-2.5 px-1 text-center">
+                <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-black text-white tabular-nums leading-none mb-1">--</div>
+                <div class="text-[10px] tracking-wider text-champagne font-bold">天 DAYS</div>
+              </div>
+              <div class="bg-indigoDeep/70 border border-champagne/30 rounded-xl py-2.5 px-1 text-center">
+                <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-black text-white tabular-nums leading-none mb-1">--</div>
+                <div class="text-[10px] tracking-wider text-champagne font-bold">時 HRS</div>
+              </div>
+              <div class="bg-indigoDeep/70 border border-champagne/30 rounded-xl py-2.5 px-1 text-center">
+                <div id="cd-mins" class="font-serif text-2xl sm:text-3xl font-black text-white tabular-nums leading-none mb-1">--</div>
+                <div class="text-[10px] tracking-wider text-champagne font-bold">分 MINS</div>
+              </div>
+              <div class="bg-indigoDeep/70 border border-champagne/30 rounded-xl py-2.5 px-1 text-center">
+                <div id="cd-secs" class="font-serif text-2xl sm:text-3xl font-black text-champagne tabular-nums leading-none mb-1">--</div>
+                <div class="text-[10px] tracking-wider text-white/80 font-bold">秒 SECS</div>
+              </div>
+            </div>
+
+            <div id="countdown-status-banner" class="hidden bg-white/10 border border-champagne/50 rounded-xl py-3.5 px-4 text-center mb-4">
+              <div id="countdown-status-title" class="font-serif text-lg sm:text-xl font-bold text-champagne"></div>
+            </div>
+
+            <!-- 精緻航線進度條 -->
+            <div class="pt-3 border-t border-white/15 space-y-1.5">
+              <div class="text-[10px] sm:text-[11px] font-semibold tracking-wide text-amber-100/95 text-center leading-relaxed">
+                TPE 桃園 ✈ KKJ 北九州 ── ⛴ 名門大洋夜航 ── 大阪・奈良・姬路 ── 京都 ✈ KIX 關西
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== 頂部吸頂四大主頁籤（Sticky Tabs） ==================== -->
+  <nav id="main-tabs-nav" class="sticky top-0 z-40 bg-washi/95 backdrop-blur-md border-b border-stone-200/90 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
+      <div class="grid grid-cols-4 gap-1.5 sm:gap-2 py-2.5">
+        <button data-tab="itinerary" onclick="switchMainTab('itinerary')" class="main-tab-btn active flex items-center justify-center gap-1.5 py-2 px-1.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition bg-indigoDeep text-white shadow-sm">
+          <span>🗓️</span><span class="truncate">11 日行程表</span>
+        </button>
+        <button data-tab="weather" onclick="switchMainTab('weather')" class="main-tab-btn flex items-center justify-center gap-1.5 py-2 px-1.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigoDeep/80 border border-stone-200 hover:border-indigoDeep/40">
+          <span>🌤️</span><span class="truncate">行程日天氣</span>
+        </button>
+        <button data-tab="coupons" onclick="switchMainTab('coupons')" class="main-tab-btn flex items-center justify-center gap-1.5 py-2 px-1.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigoDeep/80 border border-stone-200 hover:border-indigoDeep/40">
+          <span>🛍️</span><span class="truncate">店員直示優惠券</span>
+        </button>
+        <button data-tab="packing" onclick="switchMainTab('packing')" class="main-tab-btn flex items-center justify-center gap-1.5 py-2 px-1.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigoDeep/80 border border-stone-200 hover:border-indigoDeep/40">
+          <span>🧳</span><span class="truncate">個人打包清單</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 主內容容器 ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ================================================================ -->
+    <!-- 頁籤 1：🗓️ 11 日行程表                                            -->
+    <!-- ================================================================ -->
+    <section id="tab-itinerary" class="tab-panel space-y-6">
+
+      <!-- 【永遠展開，不可摺疊、不要有摺疊箭頭】🏨 4 處住宿與夜航總覽 -->
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 shadow-soft">
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🏨</span>
+            <h2 class="font-serif text-base sm:text-lg font-bold text-indigoDeep">全程 4 處住宿與夜航總覽</h2>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-washi text-stone-500 border border-stone-200">共 10 晚落腳處</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-washi/80 rounded-xl p-3.5 border border-stone-200/80 border-l-4 border-l-amberMeal">
+            <div class="text-xs font-bold text-amberMeal mb-1">02/07–02/09（2 晚）</div>
+            <div class="font-bold text-sm text-indigoDeep leading-snug">HULATON 飯店 博多</div>
+            <div class="text-xs text-stone-500 mt-1">📍 福岡・近博多站</div>
+          </div>
+          <div class="bg-washi/80 rounded-xl p-3.5 border border-stone-200/80 border-l-4 border-l-sky-600">
+            <div class="text-xs font-bold text-sky-700 mb-1">02/09 晚（1 晚夜航）</div>
+            <div class="font-bold text-sm text-indigoDeep leading-snug">名門大洋渡輪</div>
+            <div class="text-xs text-stone-500 mt-1">⛴️ 新門司港 19:50 → 大阪南港 08:30</div>
+          </div>
+          <div class="bg-washi/80 rounded-xl p-3.5 border border-stone-200/80 border-l-4 border-l-brick">
+            <div class="text-xs font-bold text-brick mb-1">02/10–02/14（4 晚）</div>
+            <div class="font-bold text-sm text-indigoDeep leading-snug">新今宮別館 2（旅趣新今宮）</div>
+            <div class="text-xs text-stone-500 mt-1">📍 動物園前／新今宮旁・4 房 7 雙人床</div>
+          </div>
+          <div class="bg-washi/80 rounded-xl p-3.5 border border-stone-200/80 border-l-4 border-l-matcha">
+            <div class="text-xs font-bold text-matcha mb-1">02/14–02/17（3 晚）</div>
+            <div class="font-bold text-sm text-indigoDeep leading-snug">OMO5 京都三條 by 星野集團</div>
+            <div class="text-xs text-stone-500 mt-1">📍 6 人入住・裝修期間無早餐</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【預設摺疊隱藏！點擊標題才展開】📌 行前重要提醒抽屜 -->
+      <div class="bg-white rounded-2xl border border-stone-200/90 shadow-soft overflow-hidden">
+        <button id="alerts-drawer-btn" onclick="toggleAlertsDrawer()" aria-expanded="false" class="w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 bg-white hover:bg-washi/80 transition text-left">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-serif text-sm sm:text-base font-bold text-indigoDeep">📌 點擊展開行前重要提醒（肉屋肉一・公休避雷・京都御苑錢包・和服歸還）</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-brick border border-rose-200">4 項重點</span>
+          </div>
+          <svg id="alerts-chevron" class="w-5 h-5 text-stone-400 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+
+        <div id="alerts-drawer-body" class="hidden border-t border-stone-200/80 p-4 sm:p-5 bg-washi/50">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="bg-rose-50/90 border border-rose-200 rounded-xl p-4">
+              <div class="font-bold text-sm text-rose-900 mb-1.5">🥩 2/8（一）19:00 肉屋肉一 博多店</div>
+              <p class="text-xs sm:text-sm text-rose-950/85 leading-relaxed">
+                已訂 <strong>4+3 共 7 人</strong>（博多車站南側）；遲到逾 10 分鐘自動取消並收每人 ¥4,000（共 <strong>¥28,000</strong>），務必 <strong>18:50 前抵達</strong>！
+              </p>
+            </div>
+            <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-4">
+              <div class="font-bold text-sm text-amber-900 mb-1.5">⚠️ 公休與搬遷避雷</div>
+              <p class="text-xs sm:text-sm text-amber-950/85 leading-relaxed">
+                2/9 週二川端善哉廣場紅豆湯公休（僅五六日開）；2/11 木津市場休市但 <strong>2/13 週六適逢木津朝市正常開</strong>；梅田大丸 13F 寶可夢中心 2/7 起休業搬遷（改 2/13 心齋橋 DX）；2/16 二條城本丸御殿休殿，國寶「二之丸御殿」與全區正常開放。
+              </p>
+            </div>
+            <div class="bg-emerald-50/90 border border-emerald-200 rounded-xl p-4">
+              <div class="font-bold text-sm text-emerald-900 mb-1.5">👛 京都御苑菊紋錢包快閃攻略</div>
+              <p class="text-xs sm:text-sm text-emerald-950/85 leading-relaxed">
+                賣店在清所門內的「<strong>參觀者休所</strong>」（非牆外中立売休憩所）；09:00 開門、<strong>僅收現金</strong>、每人限購 1 個、週一公休（2/14、2/16、2/17 有開）。本次安排 <strong>2/14 35 分鐘快閃購買</strong>不逛大公園。
+              </p>
+            </div>
+            <div class="bg-indigo-50/90 border border-indigo-200 rounded-xl p-4">
+              <div class="font-bold text-sm text-indigo-900 mb-1.5">👘 2/16 璃光和服祇園店</div>
+              <p class="text-xs sm:text-sm text-indigo-950/85 leading-relaxed">
+                當日最晚 <strong>17:30 歸還</strong>，逾時每 5 分鐘罰 ¥1,100／人；2 月寒冷建議穿自家好走短靴或素色球鞋，搭 2 台計程車直上清水寺再一路下坡逛回。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 行程工具列 -->
+      <div id="itinerary-toolbar" class="bg-white rounded-2xl border border-stone-200/90 p-3.5 sm:p-4 shadow-soft space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <!-- 區域篩選 -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0" id="region-filters">
+            <button data-region="all" class="region-btn active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-indigoDeep text-white shadow-sm">全部 11 天</button>
+            <button data-region="kyushu" class="region-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-washi text-stone-600 border border-stone-200 hover:border-amberMeal">九州 (D1-3)</button>
+            <button data-region="kansai" class="region-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-washi text-stone-600 border border-stone-200 hover:border-brick">大阪奈良姬路 (D4-7)</button>
+            <button data-region="kyoto" class="region-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-washi text-stone-600 border border-stone-200 hover:border-matcha">京都 (D8-11)</button>
+          </div>
+
+          <!-- 搜尋框 ＋ 兩大醒目開關 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 min-w-[165px] sm:w-52">
+              <input id="search-input" type="text" placeholder="搜尋景點、美食、交通..." class="w-full pl-8 pr-7 py-1.5 text-xs sm:text-sm bg-washi border border-stone-200 rounded-full focus:outline-none focus:ring-2 focus:ring-champagne/60 focus:border-champagne transition">
+              <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs pointer-events-none">🔍</span>
+              <button id="clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-indigoDeep text-xs font-bold">✕</button>
+            </div>
+
+            <button id="meal-only-btn" onclick="toggleMealOnly()" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition">
+              🍜 只看三餐與美食
+            </button>
+
+            <button id="compact-toggle-btn" onclick="toggleCompactMode()" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-washi text-indigoDeep border border-stone-300 hover:bg-stone-100 transition">
+              📋 精簡時間表
+            </button>
+          </div>
+        </div>
+
+        <!-- Day 1 ~ Day 11 快捷膠囊跳轉列 -->
+        <div id="day-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1.5 border-t border-stone-100"></div>
+      </div>
+
+      <!-- 11 日行程主列表 -->
+      <div id="itinerary-list" class="space-y-10"></div>
+
+      <!-- 搜尋無結果空狀態 -->
+      <div id="itinerary-empty" class="hidden bg-white rounded-2xl border border-stone-200 p-10 text-center">
+        <div class="text-3xl mb-2">🔍</div>
+        <h3 class="font-serif text-lg font-bold text-indigoDeep mb-1">找不到符合條件的行程</h3>
+        <p class="text-sm text-stone-500 mb-4">試試看清除篩選或換個關鍵字（例如：鋼彈、燒肉、姬路城、和服、錢包）</p>
+        <button onclick="resetItineraryFilters()" class="px-4 py-2 rounded-full bg-indigoDeep text-white text-xs font-bold hover:opacity-90 transition">重置所有篩選</button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 頁籤 2：🌤️ 行程日天氣（嚴格只顯示 2/7–2/17 所在城市當日）          -->
+    <!-- ================================================================ -->
+    <section id="tab-weather" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-indigoDeep">📅 2027/02/07 – 02/17 所在城市當日天氣預測</h2>
+            <span id="weather-mode-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">載入中...</span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-500">
+            嚴格只顯示旅程 11 天各自所在城市的當日氣候（絕不顯示今日天氣）；2027/01/23 進入 16 天視窗後，將自動透過 Open-Meteo 切換為即時精準預報。
+          </p>
+        </div>
+        <button onclick="fetchTripWeather(true)" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigoDeep text-white text-xs font-bold hover:opacity-90 transition shadow-sm">
+          <span>🔄 重新檢查預報</span>
+        </button>
+      </div>
+
+      <!-- 2 月冬季穿搭心法 -->
+      <div class="bg-gradient-to-r from-indigoDeep to-slate-800 text-white rounded-2xl p-4 sm:p-5 shadow-soft">
+        <div class="font-serif font-bold text-sm sm:text-base text-champagne mb-2">🧣 2 月九州 × 關西冬季穿搭心法（洋蔥式最關鍵）</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-slate-200 leading-relaxed">
+          <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+            <strong class="text-white block mb-0.5">🧥 外套＋中層＋發熱衣</strong>
+            日本電車與商場暖氣極強，內層穿發熱衣＋針織/刷毛中層，外搭防風羽絨或大衣方便穿脫；穿和服請挑 <strong>V 領發熱衣</strong>。
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+            <strong class="text-white block mb-0.5">🧤 海風＆古蹟防凍三寶</strong>
+            門司港、皿倉山、USJ、梅田藍天大廈屋頂風極強，必備圍巾、毛帽、觸控手套與暖暖包；姬路城＆二條城須脫鞋請穿 <strong>厚襪子</strong>。
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+            <strong class="text-white block mb-0.5">👟 好走防滑鞋一雙到底</strong>
+            建議穿好走防滑運動鞋或短靴，連 2/16 穿和服逛清水寺也能直接搭配，比夾腳木屐保暖又省腳力！
+          </div>
+        </div>
+      </div>
+
+      <div id="weather-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 頁籤 3：🛍️ 店員直示優惠券（2/7–2/17 實測有效）                     -->
+    <!-- ================================================================ -->
+    <section id="tab-coupons" class="tab-panel hidden space-y-5">
+      <!-- 2026/11/01 日本免稅新制 4 大必知 -->
+      <div class="bg-gradient-to-br from-rose-50 via-amber-50/70 to-white rounded-2xl border border-rose-200/90 p-4 sm:p-5 shadow-soft">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-lg">⚠️</span>
+          <h2 class="font-serif text-base sm:text-lg font-bold text-rose-900">2026/11/01 日本免稅新制 4 大必知</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-stone-700 leading-relaxed">
+          <div class="bg-white/95 rounded-xl p-3 border border-rose-100">
+            <strong class="text-rose-900 block mb-0.5">1. 店內先付含稅全額</strong>
+            市區藥妝與電器店結帳時先付含稅價，並於店內完成免稅資料登錄。
+          </div>
+          <div class="bg-white/95 rounded-xl p-3 border border-rose-100">
+            <strong class="text-rose-900 block mb-0.5">2. 託運前先到海關查驗</strong>
+            離境當天託運行李前先至關西機場海關驗貨，核可後退還 10% 至信用卡／現金。
+          </div>
+          <div class="bg-white/95 rounded-xl p-3 border border-rose-100">
+            <strong class="text-rose-900 block mb-0.5">3. 合併計算免封密封袋</strong>
+            消耗品與一般品合併計算門檻且取消塑膠密封袋，打包行李箱更輕鬆（仍須未拆封帶出境）。
+          </div>
+          <div class="bg-white/95 rounded-xl p-3 border border-rose-100">
+            <strong class="text-rose-900 block mb-0.5">4. 善用 KIX 線上預訂</strong>
+            伴手禮與化妝品直接於 KIX DUTY FREE 線上預訂免稅再折 3%–5%，出境秒領免排海關退稅！
+          </div>
+        </div>
+      </div>
+
+      <!-- 優惠券分類篩選 -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="coupon-filters">
+        <button data-cat="all" onclick="filterCoupons('all')" class="coupon-cat-btn active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigoDeep text-white shadow-sm">全部</button>
+        <button data-cat="drug" onclick="filterCoupons('drug')" class="coupon-cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:border-indigoDeep">藥妝店</button>
+        <button data-cat="donki" onclick="filterCoupons('donki')" class="coupon-cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:border-indigoDeep">唐吉訶德</button>
+        <button data-cat="elec" onclick="filterCoupons('elec')" class="coupon-cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:border-indigoDeep">電器 3C</button>
+        <button data-cat="dept" onclick="filterCoupons('dept')" class="coupon-cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:border-indigoDeep">百貨商場</button>
+        <button data-cat="airport" onclick="filterCoupons('airport')" class="coupon-cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:border-indigoDeep">機場＆景點</button>
+      </div>
+
+      <!-- 實體折價券卡片網格 -->
+      <div id="coupons-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- 現場護照領取專區（免網址・到店直接換） -->
+      <div id="onsite-coupons-box" class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 shadow-soft space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-base sm:text-lg font-bold text-indigoDeep">🏢 現場護照領取專區（免網址・到店服務台／窗口直接換）</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-matcha border border-emerald-200">2027/02/07–02/17 有效</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-stone-700 leading-relaxed">
+          <div class="bg-washi rounded-xl p-3.5 border border-stone-200/80">
+            <div class="font-bold text-indigoDeep text-sm mb-1">🛍️ 福岡 LaLaport</div>
+            憑護照＋LIVE JAPAN 三井 QR 至服務台換<strong>最高 10% OFF 手冊＋迎賓禮</strong>（玉山卡另滿 ¥10,000 折 ¥500）。
+          </div>
+          <div class="bg-washi rounded-xl p-3.5 border border-stone-200/80">
+            <div class="font-bold text-indigoDeep text-sm mb-1">🏬 博多阪急</div>
+            1F 服務台憑護照＋Email 領取<strong>外國人專屬 95 折券</strong>。
+          </div>
+          <div class="bg-washi rounded-xl p-3.5 border border-stone-200/80">
+            <div class="font-bold text-indigoDeep text-sm mb-1">🏬 阪急／阪神梅田本店</div>
+            服務台憑護照免費領 <strong>5% OFF 貴賓券</strong>（適用阪神 6F 新梅田 LOFT）。
+          </div>
+          <div class="bg-washi rounded-xl p-3.5 border border-stone-200/80">
+            <div class="font-bold text-indigoDeep text-sm mb-1">🏢 GRAND FRONT OSAKA</div>
+            北館 1F 服務台憑護照領<strong>滿 ¥3,000 現折 ¥500 券</strong>。
+          </div>
+          <div class="bg-washi rounded-xl p-3.5 border border-stone-200/80">
+            <div class="font-bold text-indigoDeep text-sm mb-1">🏯 姬路城＆好古園（2/12）</div>
+            現場售票窗口出示「<strong>JR 關西 1 日券</strong>」直接享門票 <strong>9 折</strong>（效期至 2027/03/31）。
+          </div>
+          <div class="bg-washi rounded-xl p-3.5 border border-stone-200/80">
+            <div class="font-bold text-indigoDeep text-sm mb-1">🎁 京都車站 ASTY 八條口</div>
+            指定伴手禮店掃現場／官方 QR，<strong>滿 ¥3,000 現折 ¥300（9 折）</strong>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 頁籤 4：🧳 個人打包清單（純個人出國必帶物品・localStorage 存檔）   -->
+    <!-- ================================================================ -->
+    <section id="tab-packing" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 shadow-soft space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-indigoDeep">🧳 個人出國必帶物品清單</h2>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">純個人隨身與行李必備清單（不含團長行政待辦），勾選進度自動儲存在你的裝置瀏覽器中。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyUnpackedToLine()" class="px-3.5 py-2 rounded-xl bg-matcha text-white text-xs font-bold hover:opacity-90 transition shadow-sm">
+              📋 複製未帶清單（貼 LINE）
+            </button>
+            <button onclick="resetPackingChecks()" class="px-3 py-2 rounded-xl bg-washi text-stone-600 border border-stone-200 text-xs font-bold hover:bg-stone-100 transition">
+              ↺ 全部重設
+            </button>
+          </div>
+        </div>
+
+        <!-- 即時進度條 -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span id="packing-progress-text" class="text-indigoDeep">已完成 0 / 0 項</span>
+            <span id="packing-progress-pct" class="text-matcha tabular-nums">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+            <div id="packing-progress-bar" class="h-full bg-gradient-to-r from-matcha to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 自訂新增物品 -->
+        <form onsubmit="addCustomPackingItem(event)" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-stone-100">
+          <select id="custom-pack-cat" class="px-3 py-2 rounded-xl bg-washi border border-stone-200 text-xs font-semibold text-indigoDeep focus:outline-none focus:border-champagne">
+            <option value="docs">🛂 證件與金流</option>
+            <option value="tech">📱 3C 與網路</option>
+            <option value="clothes">🧥 2 月防寒衣物</option>
+            <option value="meds">💊 個人藥品與保養</option>
+            <option value="misc">🎒 實用旅遊小物</option>
+          </select>
+          <input id="custom-pack-input" type="text" placeholder="新增個人想帶的物品（例如：相機電池、備用眼鏡）..." class="flex-1 px-3.5 py-2 rounded-xl bg-washi border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-champagne">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigoDeep text-white text-xs font-bold hover:opacity-90 transition shrink-0">＋ 加入清單</button>
+        </form>
+      </div>
+
+      <!-- 5 大分類網格 -->
+      <div id="packing-categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 頁尾 ==================== -->
+  <footer class="border-t border-stone-200/90 bg-white/80 mt-10 py-7 text-center text-xs text-stone-500">
+    <div class="max-w-6xl mx-auto px-4 space-y-1">
+      <p class="font-serif font-bold text-indigoDeep text-sm">2027 九州 × 關西 11 日自由行｜7 人旅伴手冊</p>
+      <p>原則 08:30–09:00 輕鬆出門・吃好買滿・旅途平安！</p>
+    </div>
+  </footer>
+
+  <!-- Toast 輕提示 -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-indigoDeep text-white text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <!-- 回到頂部按鈕 -->
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-indigoDeep/90 hover:bg-indigoDeep text-champagne border border-champagne/40 shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300" aria-label="回到頂部">
+    ▲
+  </button>
+
+  <!-- ==================== 原生 JavaScript 邏輯 ==================== -->
+  <script>
+    // 1. Toast 與剪貼簿複製（不使用 alert）
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '✅ 已複製到剪貼簿！');
+      } catch (e) {
+        showToast('⚠️ 複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 2. 精品出發倒數計時器（每秒即時更新至 2027/02/07 00:00:00 UTC+8）
+    const TRIP_START = new Date('2027-02-07T00:00:00+08:00').getTime();
+    const TRIP_END = new Date('2027-02-17T23:59:59+08:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const grid = document.getElementById('countdown-grid');
+      const banner = document.getElementById('countdown-status-banner');
+      const bannerTitle = document.getElementById('countdown-status-title');
+
+      if (now < TRIP_START) {
+        const diff = TRIP_START - now;
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        grid.classList.remove('hidden');
+        banner.classList.add('hidden');
+      } else if (now <= TRIP_END) {
+        const dayIdx = Math.min(11, Math.floor((now - TRIP_START) / 86400000) + 1);
+        grid.classList.add('hidden');
+        banner.classList.remove('hidden');
+        bannerTitle.textContent = `🎉 旅途進行中 · Day ${dayIdx}`;
+      } else {
+        grid.classList.add('hidden');
+        banner.classList.remove('hidden');
+        bannerTitle.textContent = '✨ 2027 九州關西之旅圓滿落幕';
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. 主頁籤切換 & 重要提醒折疊抽屜（預設隱藏）
+    function switchMainTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'main-tab-btn active flex items-center justify-center gap-1.5 py-2 px-1.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition bg-indigoDeep text-white shadow-sm'
+          : 'main-tab-btn flex items-center justify-center gap-1.5 py-2 px-1.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-indigoDeep/80 border border-stone-200 hover:border-indigoDeep/40';
+      });
+      window.scrollTo({ top: document.getElementById('main-tabs-nav').offsetTop - 4, behavior: 'smooth' });
+    }
+
+    function toggleAlertsDrawer() {
+      const body = document.getElementById('alerts-drawer-body');
+      const chevron = document.getElementById('alerts-chevron');
+      const btn = document.getElementById('alerts-drawer-btn');
+      const isHidden = body.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180', !isHidden);
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    // 4. 完整 11 日行程資料（原則 08:30–09:00 出門、4 格深度介紹、站間交通條）
+    const REGION_META = {
+      kyushu: { border: 'border-amber-200/90', bg: 'from-amber-50/90 to-white', numBg: 'bg-amberMeal text-white' },
+      kansai: { border: 'border-rose-200/80',  bg: 'from-rose-50/80 to-white',  numBg: 'bg-brick text-white' },
+      kyoto:  { border: 'border-emerald-200/80', bg: 'from-emerald-50/80 to-white', numBg: 'bg-matcha text-white' }
+    };
+
+    const ITINERARY_DATA = [
+      {
+        day: 1, date: '2027-02-07', displayDate: '02/07', weekday: '週日', region: 'kyushu',
+        cityKey: 'kitakyushu', cityLabel: '北九州', shortTitle: '北九州',
+        departBadge: '⚡ 特例 00:00 紅眼出發', isSpecialDepart: true,
+        theme: '北九州入境・門司港與賽馬日',
+        items: [
+          {
+            time: '00:00–07:10', name: 'TPE 桃園國際機場起飛 → KKJ 北九州機場入境', kind: 'transport',
+            summary: '紅眼班機直飛北九州海上機場，入境後搭機場巴士直奔小倉站。',
+            bg: '北九州機場建於人工島上，通關動線簡潔快速，是進出北九州的高效率門戶。',
+            highlights: '00:00–03:00 桃園報到起飛、06:00–07:10 北九州入境並於航廈外轉乘機場巴士往小倉站。',
+            famous: '避開福岡機場長龍，一下機立刻順遊小倉與門司港。',
+            tip: '機場巴士車程約 35–40 分，車上無法找開大鈔，請先備妥 ¥1,000 小鈔或直接刷交通 IC 卡。',
+            map: '北九州機場',
+            transit: '🚌 機場巴士 → JR 小倉站（約 35–40 分）'
+          },
+          {
+            time: '07:50–08:50', name: '小倉站寄放 7 咖行李 ＋ Shiroya 奶油麵包捲早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: '先卸下 7 咖大行李，吃北九州靈魂美食 Shiroya 煉乳奶油捲回血！',
+            bg: '小倉站為北九州最大樞紐，站前商店街藏著當地人從小吃到大的平價老牌麵包店 Shiroya。',
+            highlights: '招牌「サニーパン煉乳奶油麵包捲」與歐姆蛋捲，或於站內咖啡廳喝熱咖啡提神。',
+            famous: '銅板價卻超療癒的北九州排隊名物早餐。',
+            tip: '將 7 咖行李寄放小倉站大型置物櫃或人工寄物處，全天輕裝跑點。',
+            map: 'Shiroya Bakery 小倉',
+            transit: '🚶 步行或 2 台計程車 → 小倉城（步行 15 分 / 計程車 5 分）'
+          },
+          {
+            time: '09:00–10:00', name: '小倉城', kind: 'spot',
+            summary: '1602 年名將細川忠興所建名城，欣賞罕見「唐造」頂層天守。',
+            bg: '1602 年由細川忠興興建，掌控關門海峽咽喉，現存天守為 1959 年重建。',
+            highlights: '罕見「唐造」結構（頂層比下層更寬廣）、天守內互動歷史展、鄰近八坂神社與小倉城庭園。',
+            famous: '北九州最具代表性的歷史地標，緊鄰優美日式庭園與文學館。',
+            tip: '09:00 開門；若紅眼班機太累可直接跳過多休息，保留體力給門司港與賽馬場。',
+            map: '小倉城',
+            transit: '🚆 JR 鹿兒島本線 → 門司港站（約 15 分）'
+          },
+          {
+            time: '10:15–12:30', name: '門司港懷舊區 ＋ 11:00 門司港名物「燒咖哩」', kind: 'meal', mealType: '🍜 午餐',
+            summary: '明治大正歐風港町漫步 × 11:00 搶首輪吃熱騰騰焗烤燒咖哩！',
+            bg: '明治至大正時期曾為日本國際貿易三大港之一，沿港保留大量西洋紅磚建築。',
+            highlights: '舊門司三井俱樂部、紅磚舊門司海關、藍翼門司開合吊橋、關門海峽風光，以及 11:00 必吃濃郁起司半熟蛋燒咖哩。',
+            famous: '日本保存最完整的歐風懷舊港町，也是「燒咖哩」發源地。',
+            tip: '11:00 餐廳一開即吃「BEAR FRUITS」或「伽哩本舖」完美避開中午排隊潮。',
+            map: '門司港懷舊',
+            transit: '🚆 JR 回小倉（15 分）＋ 北九州單軌電車 → 競馬場前站（10 分）'
+          },
+          {
+            time: '12:45–16:00', name: '小倉賽馬場', kind: 'spot',
+            summary: '週日限定！直擊 JRA 冬季正式賽日 11R 主賽事「小倉日経賞」！',
+            bg: '九州唯一的日本中央競馬會（JRA）正式賽馬場。',
+            highlights: '2/7 正逢「第 1 回小倉競馬第 6 日」＋北九州美食市集，15:00 壓軸登場 11R「小倉日経賞」主賽事！',
+            famous: '入場費只要 ¥100 即可近距離感受純血駿馬奔騰與小額下注樂趣。',
+            tip: '可提前上 JRA 官網預訂「室內指定席」，吹暖氣坐著舒舒服服看賽馬。',
+            map: '小倉賽馬場',
+            transit: '🚆（選配）單軌回小倉轉 JR 至八幡站 ＋ 免費接駁車（10 分）→ 皿倉山'
+          },
+          {
+            time: '16:30–18:30', name: '皿倉山展望台（選配）', kind: 'spot',
+            summary: '雙段纜車登 622m 山頂，賞 17:53 日落轉百萬工業港灣夜景。',
+            bg: '海拔 622 公尺的北九州名山，可 360 度俯瞰關門海峽與工業港灣燈火。',
+            highlights: '搭乘登山纜車轉斜坡車直達山頂展望台，2 月約 17:53 日落，一次收錄黃昏與百萬夜景。',
+            famous: '獲選「新日本三大夜景」與「戀人聖地」雙重認證。',
+            tip: '來回票 ¥1,230，冬季 20:00 末班車；若遇陰天或紅眼太累，直接放棄提早回博多休息！',
+            map: '皿倉山展望台',
+            transit: '🚄 回小倉站領 7 咖行李 → 山陽新幹線自由席（16 分，¥2,160）→ 博多站叫 2 台計程車'
+          },
+          {
+            time: '19:45', name: 'HULATON 飯店 博多 Check-in', kind: 'transport',
+            summary: '16 分鐘新幹線飆抵博多，入住連住 2 晚基地卸下行囊。',
+            bg: '距離博多站不遠的平實舒適飯店，適合 7 人團體連住 2 晚。',
+            highlights: '辦理入住、整理 7 咖行李稍作梳洗，準備吃福岡第一頓晚餐。',
+            famous: '附免費 Wi-Fi 與投幣式洗衣機，交通便利。',
+            tip: '帶大行李建議從博多站叫 2 台計程車（4+3）直達飯店門口。',
+            map: 'Hotel Hulaton Fukuokahakata',
+            transit: '🚶 步行 → 博多站周邊餐廳（約 5–10 分）'
+          },
+          {
+            time: '20:15–21:30', name: '博多站周邊晚餐', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '博多麵街道豚骨拉麵、暖胃博多牛腸鍋或清爽 Soup Stock Tokyo。',
+            bg: '博多車站美食街與周邊聚集福岡最具代表性的豚骨拉麵與牛腸鍋名店。',
+            highlights: '博多麵街道多款拉麵任選、熱呼呼博多牛腸鍋，想吃清爽可選 Soup Stock Tokyo。',
+            famous: '福岡美食第一晚，熱湯入肚立刻消除紅眼疲勞。',
+            tip: '吃完早點回飯店泡澡補眠，明天 08:45 輕鬆出門！',
+            map: '博多麵街道'
+          }
+        ]
+      },
+      {
+        day: 2, date: '2027-02-08', displayDate: '02/08', weekday: '週一', region: 'kyushu',
+        cityKey: 'fukuoka', cityLabel: '福岡', shortTitle: '太宰府・鋼彈',
+        departBadge: '🕘 08:45 輕鬆出門', isSpecialDepart: false,
+        theme: '太宰府賞梅・實物大鋼彈・肉屋肉一',
+        items: [
+          {
+            time: '08:00–08:45', name: '博多站周邊早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: 'MIGNON 現烤可頌、Komeda 咖啡或飯店旁超商悠閒用餐。',
+            bg: '博多站內與周邊早上選擇豐富，不必趕早出門也能吃飽飽。',
+            highlights: '人氣排隊「il FORNO del MIGNON」現烤迷你可頌、Komeda 咖啡點飲料送厚片吐司。',
+            famous: '福岡晨間最具幸福感的香氣早餐。',
+            tip: '08:45 準時往博多巴士總站搭「旅人」直達巴士出發。',
+            map: '博多車站',
+            transit: '🚌 08:45 西鐵直達巴士「旅人」→ 太宰府（約 40 分，全面無現金請刷 IC 卡或信用卡）'
+          },
+          {
+            time: '09:30–11:10', name: '太宰府天滿宮', kind: 'spot',
+            summary: '學問之神總本宮！2 月賞 6,000 株梅花與藤本壯介「臨時本殿」。',
+            bg: '祭祀「學問之神」菅原道真，為全日本逾萬座天滿宮總本宮。',
+            highlights: '隈研吾設計木構星巴克表參道、飛梅傳說與 2 月初春 6,000 株梅花、建築師藤本壯介操刀之期間限定「臨時本殿」屋頂森林。',
+            famous: '九州最具代表性祈求考試與智慧聖地。',
+            tip: '必吃現烤梅枝餅與 09:30 開門的「茶和々」抹茶甜點，上午比下午團客少超好拍！',
+            map: '太宰府天滿宮',
+            transit: '🚶 步行微上坡 → 天開稻荷神社（約 10 分）'
+          },
+          {
+            time: '11:15–11:55', name: '天開稻荷神社', kind: 'spot',
+            summary: '太宰府後山隱藏版「九州最古稻荷社」，12 生肖搖鈴參拜。',
+            bg: '位於太宰府後方山丘、號稱九州最古老的稻荷神社。',
+            highlights: '綿延朱紅鳥居、依生肖搖響的 12 生肖搖鈴參拜法，以及深處神秘「奧之院」石室。',
+            famous: '能量強大的隱藏版開運神社，人煙稀少極具靈氣。',
+            tip: '腿痠團員可在表參道喝茶等，不勉強爬坡。',
+            map: '天開稻荷神社',
+            transit: '🚆 西鐵電車至大橋站轉直達巴士 → LaLaport 福岡（約 45 分）'
+          },
+          {
+            time: '12:50–14:00', name: '三井購物園區 LaLaport 福岡 3F 大型美食街', kind: 'meal', mealType: '🍜 午餐',
+            summary: '寬敞大美食街，7 人自由點選拉麵、海鮮丼、洋食免久候！',
+            bg: 'LaLaport 福岡 3F 集結九州人氣餐飲與特色美食櫃位。',
+            highlights: '座位數多，7 位旅伴不用遷就彼此口味，各自點最想吃的拉麵、丼飯或洋食。',
+            famous: '多人團體最省時舒適的午間補給站。',
+            tip: '吃飽直接開逛鋼彈與購物中心！',
+            map: '三井購物園區 LaLaport 福岡',
+            transit: '🚶 館內移動 → 1F 鋼彈廣場 ＆ 4F GUNDAM PARK'
+          },
+          {
+            time: '14:00–17:15', name: '三井購物園區 LaLaport 福岡', kind: 'spot',
+            summary: '24.8m 1:1 實物大 ν 鋼彈整點演出 × GUNDAM PARK × 大型超市！',
+            bg: '九州首座三井 LaLaport 大型複合購物中心。',
+            highlights: '館外高達 24.8 公尺「1:1 實物大 RX-93ff ν 鋼彈」立像與整點音樂可動演出、4F GUNDAM PARK 鋼彈樂園與大型生鮮超市。',
+            famous: '全日本唯一實物大 ν 鋼彈朝聖地。',
+            tip: '開逛前先拿護照＋LIVE JAPAN QR 至服務台換 10% OFF 手冊與迎賓禮！',
+            map: '三井購物園區 LaLaport 福岡',
+            transit: '🚌 直達巴士或 JR 竹下站 1 站回博多（約 30 分）→ 17:45 回 HULATON 飯店放戰利品休息'
+          },
+          {
+            time: '19:00–21:00', name: '肉屋 肉一 博多店（已訂位 4+3 共 7 人）', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '福岡人氣稱霸多年的高 CP 值黑毛和牛燒肉名店！',
+            bg: '肉品批發直營的博多超人氣燒肉名店，以平實價格提供頂級九州產黑毛和牛。',
+            highlights: '九州產 A4/A5 黑毛和牛「特選 7 種拼盤」、厚切牛舌與炭火燒烤香氣。',
+            famous: '訂位搶手程度堪比演唱會的福岡神級燒肉。',
+            tip: '⚠️ 地址在博多站南側勿走錯成藥院店！遲到逾 10 分鐘自動取消並扣 ¥28,000，請務必 18:50 抵達門口！',
+            map: '肉屋 肉一 博多店'
+          }
+        ]
+      },
+      {
+        day: 3, date: '2027-02-09', displayDate: '02/09', weekday: '週二', region: 'kyushu',
+        cityKey: 'fukuoka', cityLabel: '福岡', shortTitle: '博多・渡輪',
+        departBadge: '🕘 08:45 輕鬆出門', isSpecialDepart: false,
+        theme: '博多古社梅園・寶可夢・名門大洋渡輪夜航',
+        items: [
+          {
+            time: '08:00–08:45', name: '退房寄放 7 咖行李 → 博多站早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: '將 7 咖大行李寄放 HULATON 飯店櫃檯，於博多站輕鬆吃早餐。',
+            bg: '傍晚就要離開九州搭夜航渡輪，早上先寄放行李才能全天輕裝逛博多。',
+            highlights: '博多站周邊咖啡廳或超商享用暖呼呼早餐。',
+            famous: '輕裝出發最省力。',
+            tip: '保管好行李寄放牌，預計 16:30 回飯店領箱。',
+            map: 'Hotel Hulaton Fukuokahakata',
+            transit: '🚇 08:45 地鐵或 2 台計程車 → 櫛田神社（約 5 分）'
+          },
+          {
+            time: '09:00–09:50', name: '櫛田神社', kind: 'spot',
+            summary: '西元 757 年博多總鎮守，全年近賞 10m 華麗「飾山笠」花車。',
+            bg: '西元 757 年創建，博多市民親切尊稱為「お櫛田さん」的總鎮守。',
+            highlights: '常年展示高達 10 公尺的華麗「博多祇園山笠」飾山花車、千年靈泉鶴井與力石。',
+            famous: '福岡歷史最悠久且舉辦聯合國無形文化遺產祭典的核心神社。',
+            tip: '境內平地好走，拍照參拜約 40–50 分鐘。',
+            map: '櫛田神社 福岡',
+            transit: '🚶 步行 → 川端通商店街（約 3 分）'
+          },
+          {
+            time: '09:55–10:25', name: '川端通商店街 ＆ 川端善哉廣場', kind: 'spot',
+            summary: '漫步 130 年博多最古老拱廊老街，順逛百年和菓子「鈴懸本店」。',
+            bg: '擁有超過 130 年歷史的博多最古老拱廊商店街。',
+            highlights: '昭和復古街景與飾山笠花車展示，全程有遮雨棚不怕冷風。',
+            famous: '經典烤麻糬紅豆湯名店所在。',
+            tip: '⚠️ 週二紅豆湯公休，單純逛街拍照即可；11:00 可去旁百年和菓子老店「鈴懸本店」買季節限定草莓大福！',
+            map: '川端通商店街 福岡',
+            transit: '🚇 地鐵至赤坂站或 2 台計程車 → 舞鶴公園 梅園（約 10 分）'
+          },
+          {
+            time: '10:40–11:45', name: '舞鶴公園 梅園', kind: 'spot',
+            summary: '福岡城跡古石垣旁的 270 株紅白梅林，2 月上旬絕美盛開！',
+            bg: '築於 1601 年黑田長政「福岡城」遺址上的歷史公園。',
+            highlights: '約 270 株紅白梅花於 2 月上旬進入盛開期，古城石垣配梅花構圖極美。',
+            famous: '福岡市區最受在地人喜愛的賞梅與古城秘境。',
+            tip: '平地好逛，怕冷請備好圍巾。',
+            map: '舞鶴公園 梅園 福岡',
+            transit: '🚶 步行或計程車 → 天神／大名區餐廳（約 10 分）'
+          },
+          {
+            time: '12:00–13:15', name: '天神／大名區或博多站午餐', kind: 'meal', mealType: '🍜 午餐',
+            summary: '推薦天麩羅處 Hirao 現炸天婦羅、元祖博多明太子重或博多拉麵！',
+            bg: '天神與大名區是福岡年輕人與在地饕客的美食激戰區。',
+            highlights: '平價現炸「天麩羅處 Hirao」（附免費柚子花枝鹽辛）、奢華「元祖博多明太子重」或道地豚骨拉麵。',
+            famous: '九州最後一頓市區正餐，必吃在地代表風味。',
+            tip: '吃完搭福岡地鐵感應刷信用卡回博多站，單日車資自動封頂 ¥640！',
+            map: '天麩羅處 Hirao 大名店',
+            transit: '🚇 福岡地鐵感應刷卡回博多站（單日封頂 ¥640）'
+          },
+          {
+            time: '13:30–16:15', name: '寶可夢中心福岡 ＋ 博多阪急逛街', kind: 'spot',
+            summary: '九州唯一官方寶可夢中心掃貨，順去博多阪急領 95 折買伴手禮！',
+            bg: '九州最大官方寶可夢專賣店，位於博多站共構商場 AMU PLAZA 8F。',
+            highlights: '博多拉麵皮卡丘與限定周邊；旁邊博多阪急伴手禮區超好買。',
+            famous: '九州唯一正版寶可夢中心，免出站就能一次買齊九州特產。',
+            tip: '順去博多阪急 1F 服務台領 95 折券買伴手禮，逛累在站內咖啡廳坐著歇腳；16:30 回飯店領 7 咖大行李。',
+            map: '寶可夢中心福岡',
+            transit: '🚄 16:30 領行李買便當 → 17:36 Nozomi 56 號（或 17:45 Sakura 768 號，16 分抵小倉）→ 18:40 準時搭免費接駁巴士往新門司港'
+          },
+          {
+            time: '19:50 開船', name: '名門大洋渡輪（新門司港 → 大阪南港）＋ 船上晚餐', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '海上移動旅館！泡海景大浴場、看明石海峽大橋夜景，睡一覺到大阪！',
+            bg: '串聯九州與關西的豪華瀨戶內海大型夜航渡輪。',
+            highlights: '睡一覺就跨州省 1 晚飯店＋長途新幹線費、船內海景展望大浴場、明石海峽大橋夜景、展望餐廳自助餐或自帶博多便當。',
+            famous: '日本旅遊老饕激推的特色海陸玩法。',
+            tip: '務必 18:40 準時搭小倉站免費接駁巴士！提前於官網 WEB 割搶頭等洋室／和洋室 4+3 包廂，房內附毛巾牙刷。',
+            map: '名門大洋フェリー 新門司港'
+          }
+        ]
+      },
+      {
+        day: 4, date: '2027-02-10', displayDate: '02/10', weekday: '週三', region: 'kansai',
+        cityKey: 'nara', cityLabel: '奈良', shortTitle: '奈良・道頓堀',
+        departBadge: '⚡ 特例 08:30 靠岸下船', isSpecialDepart: true,
+        theme: '渡輪抵大阪・奈良大佛與鹿・道頓堀燒肉',
+        items: [
+          {
+            time: '07:00–08:30', name: '渡輪展望餐廳早餐 → 08:30 大阪南港下船寄放行李', kind: 'meal', mealType: '🍳 早餐',
+            summary: '船上迎著晨光喝海景咖啡，08:30 下船後先至新今宮寄放 7 咖行李！',
+            bg: '名門大洋渡輪準時於 08:30 抵達大阪南港渡輪碼頭。',
+            highlights: '展望餐廳享用早餐看大阪灣晨景，下船後轉乘 New Tram＋地鐵約 35 分至新今宮。',
+            famous: '神清氣爽登陸關西，開啟大阪與奈良行程。',
+            tip: '09:15–09:45 新今宮別館 2 寄放行李（出發前先與房東確認可否早放；否則改鎖近鐵難波站大型置物櫃）。',
+            map: '大阪南港渡輪碼頭',
+            transit: '🚆 New Tram＋地鐵寄放行李 → 近鐵難波搭快速急行（約 40 分直達近鐵奈良站）'
+          },
+          {
+            time: '10:55–12:00', name: '東大寺', kind: 'spot',
+            summary: '世界文化遺產！仰望 15 公尺盧舍那大佛與奈良神鹿互動。',
+            bg: '西元 752 年聖武天皇敕建的華嚴宗大本山、世界文化遺產。',
+            highlights: '世界最大級木造建築「大佛殿」、高約 15 公尺盧舍那銅鑄大佛、穿過「大佛鼻孔」木柱祈福與沿途奈良神鹿。',
+            famous: '古都奈良的精神象徵與日本佛教史巔峰。',
+            tip: '餵鹿仙貝 ¥200，務必收好紙袋與地圖以免被熱情的鹿啃掉！',
+            map: '奈良 東大寺',
+            transit: '🚶 步行微上坡 → 東大寺二月堂（約 8 分）'
+          },
+          {
+            time: '12:10–12:50', name: '東大寺二月堂', kind: 'spot',
+            summary: '國寶木造懸空舞台，免費俯瞰整個奈良盆地與古寺屋瓦！',
+            bg: '每年三月舉辦千年「修二會（取水節）」的國寶級木造佛堂。',
+            highlights: '高挑木造懸空舞台免費俯瞰整個奈良盆地與大佛殿屋頂。',
+            famous: '視野媲美清水舞台卻清幽百倍的隱藏秘境。',
+            tip: '免費參觀，腳累團員可省略直接去吃午餐。',
+            map: '東大寺二月堂',
+            transit: '🚶 步行 → 奈良公園周邊 / 東向商店街（約 10 分）'
+          },
+          {
+            time: '13:00–14:00', name: '奈良公園周邊午餐', kind: 'meal', mealType: '🍜 午餐',
+            summary: '志津香釜飯、麵闘庵豆皮烏龍麵，餐後必買中谷堂高速搗艾草麻糬！',
+            bg: '奈良公園與近鐵站東向商店街聚集百年鄉土名店。',
+            highlights: '現炊「志津香釜飯」、超吸睛「麵闘庵」豆皮烏龍麵、以及人氣第一「中谷堂」現搗溫熱艾草麻糬。',
+            famous: '邊看師傅超高速手搗麻糬邊吃熱騰騰紅豆艾草麻糬，奈良必體驗！',
+            tip: '若志津香排隊較長，7 人可彈性改吃東向商店街拉麵或定食。',
+            map: '中谷堂 奈良',
+            transit: '🚶 步行或搭公車／2 台計程車 → 春日大社（約 8 分）'
+          },
+          {
+            time: '14:10–15:10', name: '春日大社', kind: 'spot',
+            summary: '千年朱紅迴廊 × 原始森林 2,000 座苔蘚石燈籠與神鹿秘境。',
+            bg: '西元 768 年為守護平城京而建，全日本三千座春日神社總本社。',
+            highlights: '鮮豔朱紅色迴廊、表參道約 2,000 座苔蘚石燈籠與本殿千盞青銅釣燈籠。',
+            famous: '世界文化遺產，被原始森林與小鹿包圍的神話秘境。',
+            tip: '體力有限可從東大寺叫 2 台計程車直上本殿外省力。',
+            map: '奈良 春日大社',
+            transit: '🚆 近鐵回難波轉御堂筋線（約 55 分）→ 16:30 旅趣新今宮 Check-in 入住 4 房獨棟休息放腳 → 御堂筋線 2 站到難波'
+          },
+          {
+            time: '17:45–19:30', name: '燒肉力丸 難波道頓堀店', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '道頓堀超高人氣炭火燒肉吃到飽，飯後順拍固力果跑跑人！',
+            bg: '大阪心齋橋／道頓堀極具口碑的炭火燒肉吃到飽名店。',
+            highlights: '厚切牛排、橫膈膜與多種肉品單點／放題任選，7 人聚餐氣氛超嗨。',
+            famous: '大阪高 CP 值團體聚餐首選、開到凌晨 01:00 不怕吃不到。',
+            tip: '已移至晚餐時間最從容，吃完散步拍道頓堀固力果跑跑人夜景！',
+            map: '燒肉力丸 難波道頓堀店'
+          }
+        ]
+      },
+      {
+        day: 5, date: '2027-02-11', displayDate: '02/11', weekday: '週四', region: 'kansai',
+        cityKey: 'osaka', cityLabel: '大阪', shortTitle: 'USJ 環球',
+        departBadge: '⚡ 特例 07:30 樂園早鳥', isSpecialDepart: true,
+        theme: 'USJ 日本環球影城全日暢玩（日本建國紀念日）',
+        items: [
+          {
+            time: '07:00–07:30', name: '新今宮站旁超商早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: '買飯糰與熱咖啡快速補能量，07:30 準時搭 JR 直奔環球影城！',
+            bg: '今天是日本建國紀念日，早點到園區大門卡位最划算。',
+            highlights: '超商飯糰、三明治快速完食，排隊入園時也能邊等邊吃。',
+            famous: '新今宮搭 JR 只要 20 分鐘就到環球城站，超近！',
+            tip: '07:30 出發，搭 JR 環狀線轉夢咲線約 20 分直達 Universal City 站。',
+            map: '新今宮駅',
+            transit: '🚆 07:30 JR 環狀線轉夢咲線 → Universal City 站（約 20 分）'
+          },
+          {
+            time: '08:00–20:30', name: '日本環球影城 USJ 全日暢玩', kind: 'spot',
+            summary: '超級任天堂世界（含全新咚奇剛國度）× 哈利波特 × 柯南 4-D！',
+            bg: '亞洲首座環球影城主題樂園，匯集頂尖電影與遊戲沉浸式園區。',
+            highlights: '超級任天堂世界「瑪利歐賽車＋全新咚奇剛國度」、哈利波特禁忌之旅、好萊塢美夢、水世界與柯南 4-D 劇場。',
+            famous: '全球唯一擁有實體瑪利歐與咚奇剛園區的頂尖主題樂園。',
+            tip: '2/11 為日本標準年票除外日！善用快通 5 免罰站；1、2 月壽星記得免費跟店員要 Birthday Sticker 貼紙；好萊塢逆轉世界整修中不影響其他主力。',
+            map: '日本環球影城',
+            transit: '🚶 園區內移動 → 主題餐廳'
+          },
+          {
+            time: '12:00–13:15', name: 'USJ 園區內主題餐廳午餐', kind: 'meal', mealType: '🍜 午餐',
+            summary: '奇諾比奧咖啡店或哈利波特「三根掃帚」烤雞拼盤＋奶油啤酒！',
+            bg: 'USJ 園區主題餐廳從裝潢到餐點都高度還原遊戲與電影世界。',
+            highlights: '一進任天堂先掃碼抽「奇諾比奧咖啡店」整理券，或去哈利波特「三根掃帚」大啖烤雞拼盤配熱奶油啤酒。',
+            famous: '沉浸式用餐體驗，拍照打卡必備。',
+            tip: '三根掃帚座位多翻桌快，7 人團體比較好找位。',
+            map: '三根掃帚 USJ',
+            transit: '🚶 玩到閉園出大門步行 2 分 → Universal CityWalk 大阪'
+          },
+          {
+            time: '19:30–21:00', name: 'Universal CityWalk 大阪晚餐', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '出園步行 2 分即達！章魚燒博物館、SHAKE SHACK、一風堂任選。',
+            bg: '緊鄰環球影城大門口的美食購物大道，免進市區就能吃飽。',
+            highlights: '大阪章魚燒博物館、SHAKE SHACK 漢堡、一風堂拉麵、大起水產迴轉壽司。',
+            famous: '玩完樂園最省腳力的晚餐聚集地。',
+            tip: '吃完搭 JR 20 分秒回新今宮別館 2，回房立刻貼休足時間！',
+            map: 'Universal CityWalk Osaka'
+          }
+        ]
+      },
+      {
+        day: 6, date: '2027-02-12', displayDate: '02/12', weekday: '週五', region: 'kansai',
+        cityKey: 'himeji', cityLabel: '姬路', shortTitle: '姬路・梅田',
+        departBadge: '🕘 08:30 輕鬆出門', isSpecialDepart: false,
+        theme: '國寶白鷺姬路城・梅田任天堂與百萬夜景',
+        items: [
+          {
+            time: '07:45–08:30', name: '民宿旁超商或 JR 大阪站早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: '買麵包與熱飲帶上 JR 新快速享用，啟用 JR 關西 1 日券 ¥2,700！',
+            bg: '今天使用 JR 關西 1 日券（¥2,700）往返姬路與大阪，光車資就超划算。',
+            highlights: '車程約 85–90 分，在舒適的新快速列車上悠閒吃早餐兼補眠。',
+            famous: 'JR 神戶線新快速時速高達 130 公里，直達姬路超迅速。',
+            tip: '2/12 週五無冬季環城巴士，出姬路站建議叫 2 台計程車 5 分直達展望台省走 15 分。',
+            map: 'JR姬路駅',
+            transit: '🚆 08:30 JR 新今宮 → 大阪轉「JR 神戶線新快速」→ 姬路站（約 85–90 分）→ 2 台計程車 5 分'
+          },
+          {
+            time: '10:00–10:25', name: '姬路 Eagle 展望台（Egret Himeji）', kind: 'spot',
+            summary: '攝影內行私藏！搭中央電梯直上 5F 免費屋頂平視拍白鷺城全景。',
+            bg: '緊鄰姬路城南側的複合市民大樓，頂樓設有免費景觀露台。',
+            highlights: '進大廳直接搭中央電梯按 5F 直達免費屋頂，與純白姬路城天守閣完美平視構圖。',
+            famous: '攝影內行人才知道的 0 元白鷺城全景神點。',
+            tip: '拍完 20 分鐘大片直接步行 4 分鐘進姬路城！',
+            map: 'Egret Himeji',
+            transit: '🚶 步行 → 姬路城入城口（約 4 分）'
+          },
+          {
+            time: '10:30–12:30', name: '姬路城', kind: 'spot',
+            summary: '日本第一名城！400 年奇蹟留存的國寶純白「白鷺城」。',
+            bg: '約 1613 年完成的日本國寶兼日本首批世界文化遺產，歷經四百年未遭戰火摧毀的現存十二天守之首。',
+            highlights: '純白灰泥外牆宛如展翅白鷺、防禦迷宮通道與六層木造原汁原味大天守。',
+            famous: '被公認為「日本第一名城」，建築美學與防禦設計登峰造極。',
+            tip: '🔥 現場售票窗口出示「JR 關西 1 日券」享門票 9 折（¥2,500→¥2,250）！大天守無電梯且木梯極陡須脫鞋，不爬樓梯的團員可在平地拍完順逛旁「好古園」。',
+            map: '姬路城',
+            transit: '🚶 步行 → 姬路みゆき通り商店街（約 6 分）'
+          },
+          {
+            time: '12:35–13:30', name: '姬路みゆき通り商店街午餐', kind: 'meal', mealType: '🍜 午餐',
+            summary: '必吃在地名物「明石燒」配柴魚高湯、炭烤星鰻「穴子飯」或姬路關東煮！',
+            bg: '連接姬路站與姬路城的全覆蓋拱廊商店街，匯集播磨在地美食。',
+            highlights: '沾柴魚高湯吃的軟嫩「明石燒」、香噴噴炭烤星鰻「穴子飯」、淋生薑醬油的「姬路關東煮」。',
+            famous: '離開姬路前必嚐的道地地方料理。',
+            tip: '吃飽搭 JR 新快速約 63 分直達 JR 大阪站。',
+            map: '姬路みゆき通り商店街',
+            transit: '🚆 JR 新快速 → JR 大阪站（約 63 分）'
+          },
+          {
+            time: '14:45–16:45', name: 'Nintendo OSAKA ＋ 梅田商場自由分隊', kind: 'spot',
+            summary: '西日本唯一任天堂旗艦店 × LUCUA SOUTH 10–13F 動漫遊戲殿堂！',
+            bg: '坐落 JR 大阪站直結的 LUCUA SOUTH 13F，為西日本唯一任天堂官方旗艦店。',
+            highlights: '10–13F 集結任天堂、CAPCOM、草帽商店、JUMP SHOP、吉伊卡哇 Park Store。',
+            famous: '動漫遊戲迷西日本最大聖地。',
+            tip: '⚠️ 原 13F 寶可夢中心已休館搬遷，改明天去心齋橋 DX！不買動漫的團員可逛同站圈 KITTE 大阪 2F 特產館、阪神 6F LOFT、Yodobashi。',
+            map: 'Nintendo OSAKA',
+            transit: '🚕 大阪站叫 2 台計程車 → 梅田藍天大廈（5 分，省走地下道 12 分）'
+          },
+          {
+            time: '17:00–18:15', name: '梅田藍天大廈 空中庭園展望台', kind: 'spot',
+            summary: '173m 高空透明手扶梯 × 360 度全露天環形迴廊，賞 17:37 夕陽轉夜景！',
+            bg: '建築大師原廣司設計的雙塔連結式摩天大樓，獲英國泰晤士報選為世界代表建築 Top 20。',
+            highlights: '搭乘懸空透明手扶梯直上 173 公尺 360 度全露天環形迴廊，2/12 日落約 17:37 一次收服夕陽與大阪百萬夜景。',
+            famous: '大阪最具未來感的高空浪漫地標。',
+            tip: '屋頂冬季海風極強，務必戴好毛帽與手套！',
+            map: '梅田藍天大廈 空中庭園展望台',
+            transit: '🚶 步行 → GRAND GREEN OSAKA 南館 B1（約 6 分）'
+          },
+          {
+            time: '18:30–20:00', name: '梅田晚餐（Time Out Market Osaka / KITTE B1）', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: 'GRAND GREEN OSAKA 南館 B1 集結 17 家大阪名店免訂位各點各的！',
+            bg: '大阪最新開幕的潮流美食廣場，嚴選關西最具話題的主廚與餐廳。',
+            highlights: '17 家大阪名店免訂位自由點餐，或改逛 KITTE 大阪 B1 美食橫丁。',
+            famous: '7 人聚餐零煩惱、氣氛超讚的梅田新地標。',
+            tip: '吃飽搭御堂筋線直回動物園前／新今宮休息。',
+            map: 'GRAND GREEN OSAKA'
+          }
+        ]
+      },
+      {
+        day: 7, date: '2027-02-13', displayDate: '02/13', weekday: '週六', region: 'kansai',
+        cityKey: 'osaka', cityLabel: '大阪', shortTitle: '朝市・心齋橋',
+        departBadge: '🕘 08:30 輕鬆出門', isSpecialDepart: false,
+        theme: '木津朝市・巨型獅子殿・大阪城・心齋橋大採買',
+        items: [
+          {
+            time: '08:45–09:45', name: '難波大阪木津市場（週六限定木津朝市！）', kind: 'meal', mealType: '🍳 早餐',
+            summary: '300 年大阪人的廚房 × 適逢每月第二週六限定「木津朝市」超熱鬧！',
+            bg: '擁有 300 年歷史的在地批發市場，素有「大阪人的廚房」美譽。',
+            highlights: '🎉 2/13 適逢每月第二個週六限定「木津朝市（09:00–12:00）」！新鮮海膽鮪魚海鮮丼、現切白草莓與哈密瓜。',
+            famous: '比黑門市場更在地平價的美食寶庫。',
+            tip: '08:30 從新今宮搭地鐵 1 站至大國町或步行 10–15 分即達；必吃「木津魚市食堂」建議一到先排隊，攤商以現金為主。',
+            map: '大阪木津卸売市場',
+            transit: '🚶 步行 → 難波八阪神社（約 8 分）'
+          },
+          {
+            time: '09:55–10:25', name: '難波八阪神社', kind: 'spot',
+            summary: '12 公尺巨型「獅子殿」神樂舞台，張口吞噬厄運招財必拍！',
+            bg: '大阪難波地區古老信仰中心，以巨大獅子頭建築聞名海內外。',
+            highlights: '高達 12 公尺、寬 11 公尺的震撼巨型「獅子殿」，傳說巨口能吞噬厄運、招來勝運與財運。',
+            famous: '社群媒體爆紅的日本最強視覺衝擊特色神社。',
+            tip: '場地精巧，拍照祈福＋買獅子御守約 25–30 分剛剛好。',
+            map: '難波八阪神社',
+            transit: '🚇 地鐵轉車 → 大阪城公園／谷町四丁目（約 20 分）'
+          },
+          {
+            time: '10:45–12:30', name: '大阪城天守閣', kind: 'spot',
+            summary: '日本三大名城！搭接駁小火車直上金鯱天守或坐黃金御座船遊河。',
+            bg: '1583 年豐臣秀吉築城起點，與名古屋城、熊本城並列日本三大名城。',
+            highlights: '金碧輝煌綠瓦金鯱天守閣、8F 展望台俯瞰大阪、豐臣石垣館與巨石城牆。',
+            famous: '關西最具代表性的戰國歷史地標。',
+            tip: '2/13 正常開館！前幾天走累了可入園花 ¥400 搭接駁小火車直上本丸，或搭「大阪城御座船」坐著遊護城河賞城。',
+            map: '大阪城天守閣',
+            transit: '🚇 地鐵長堀鶴見綠地線 → 心齋橋站（約 15 分）'
+          },
+          {
+            time: '12:55–14:15', name: '心齋橋人氣午餐', kind: 'meal', mealType: '🍜 午餐',
+            summary: '但馬屋心齋橋店壽喜燒、北極星蛋包飯總店或味乃家大阪燒！',
+            bg: '心齋橋周邊匯聚大阪百年洋食、關西風大阪燒與高 CP 值鍋物。',
+            highlights: '但馬屋午間壽喜燒、日本蛋包飯發源地「北極星總店」或米其林必比登「味乃家大阪燒」。',
+            famous: '吃飽喝足才有力氣迎接下午心齋橋大採買！',
+            tip: '吃完步行即達心齋橋 PARCO。',
+            map: '但馬屋 心齋橋',
+            transit: '🚶 步行 → 心齋橋 PARCO（約 3 分）'
+          },
+          {
+            time: '14:20–15:40', name: 'CHIIKAWA LAND 心齋橋 PARCO 店', kind: 'spot',
+            summary: '6F 吉伊卡哇旗艦店＋吉卜力＋哥吉拉，1F 潮流精品一站逛齊！',
+            bg: '心齋橋最新潮文化指標百貨，樓層規劃精準擊中動漫與時尚控。',
+            highlights: '6F 匯集吉伊卡哇旗艦店、哥吉拉、吉卜力橡子共和國與蠟筆小新；1F 有 HUMAN MADE、BAO BAO、sacai。',
+            famous: '關西動漫角色商品與潮牌最齊全的一站式聖地。',
+            tip: '走累了直接到 3F HARBS 坐著吃水果千層蛋糕充電！',
+            map: 'CHIIKAWA LAND 心齋橋PARCO',
+            transit: '🚶 步行直結隔壁 → 大丸心齋橋店本館 9F（約 2 分）'
+          },
+          {
+            time: '15:45–17:00', name: '寶可夢中心 大阪店 DX', kind: 'spot',
+            summary: '大丸心齋橋 9F 升級版旗艦店！本次大阪唯一必逛寶可夢大店！',
+            bg: '大丸心齋橋店本館 9F 的升級版旗艦店，空間寬敞品項齊全。',
+            highlights: '大型神獸雕像、大阪限定周邊與日本唯二的寶可夢咖啡廳入口。',
+            famous: '因梅田店搬遷，是本次大阪唯一必逛寶可夢大店。',
+            tip: '逛完順去大丸服務台領 95 折券，大丸南館 2F 就有 Bic Camera 可順掃電器！',
+            map: '寶可夢中心 大阪店 DX',
+            transit: '🚶 17:15–18:30 心齋橋筋 → 道頓堀 → 日本橋（藥妝店湊單最高 8% OFF＋買 Le Croissant 可頌）'
+          },
+          {
+            time: '18:30–20:15', name: '日本橋／難波晚餐 ＋ MEGA 唐吉訶德新世界店', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '日本橋丸榮厚切炸豬排、萬兩燒肉或新世界串炸，回民宿前掃唐吉！',
+            bg: '日本橋與新世界一帶藏著在地人激推的排隊美食與大型購物點。',
+            highlights: '17:00 開門的「日本橋丸榮」厚切炸豬排、「萬兩燒肉日本橋店」（極難排須先訂）或新世界串炸。',
+            famous: '吃完順掃就在民宿旁的 MEGA 唐吉訶德新世界店，拎回房免扛遠路！',
+            tip: '記得打開本手冊「🛍️ 店員直示優惠券」頁籤現場領取唐吉 17% OFF！',
+            map: '日本橋 丸榮 大阪'
+          }
+        ]
+      },
+      {
+        day: 8, date: '2027-02-14', displayDate: '02/14', weekday: '週日', region: 'kyoto',
+        cityKey: 'kyoto', cityLabel: '京都', shortTitle: '錢包・嵐山',
+        departBadge: '🕘 08:30 輕鬆出門', isSpecialDepart: false,
+        theme: '搬家至京都・35 分鐘快閃御苑錢包・金閣寺・嵐山',
+        items: [
+          {
+            time: '07:45–08:30', name: '大阪退房整理行李 → 新今宮旁早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: '輕鬆吃早餐，08:30 搭御堂筋線至淀屋橋轉京阪特急直達京都三條！',
+            bg: '淀屋橋站是京阪特急始發站，早上搭車好搶位，65 分鐘直達京都三條只要 ¥730。',
+            highlights: '09:35–09:50 先至 OMO5 京都三條 24H 櫃檯免費寄放 6 咖大行李，雙手解放！',
+            famous: '最省錢又順暢的大阪搬家京都動線。',
+            tip: '寄完行李直接於門口叫 2 台計程車 6 分直達京都御所清所門！',
+            map: 'OMO5 京都三條 by 星野集團',
+            transit: '🚆 08:30 淀屋橋轉京阪特急 → 三條站寄放行李（約 65 分）→ 2 台計程車 6 分直達清所門'
+          },
+          {
+            time: '09:55–10:30', name: '【35 分鐘快閃！】京都御苑・清所門買皇居菊紋錢包', kind: 'spot',
+            summary: '直衝清所門內「參觀者休所」快閃買皇居菊紋牛皮錢包，不逛大公園！',
+            bg: '昔日日本天皇居所，內有宮內廳管理之京都御所賣店。',
+            highlights: '直衝清所門安檢入內至「參觀者休所」買印有皇室十六瓣菊紋的日本製牛皮長夾 ¥2,400／零錢包 ¥1,200／口金短夾 ¥5,000。',
+            famous: '免像東京皇居上網抽籤，以超佛心價格買到天皇御用風格高質感皮革錢包。',
+            tip: '⚠️ 不逛大公園、買完立刻撤退！限購 1 個、僅收現金；因 09:00 開門，09:55 到熱門金銀色可能搶完，若必搶金銀色可改 2/16 週二平日 08:30 去。',
+            map: '京都御所 清所門',
+            transit: '🚕 2 台計程車直達 → 金閣寺（約 18 分）'
+          },
+          {
+            time: '10:50–11:55', name: '金閣寺（鹿苑寺）', kind: 'spot',
+            summary: '世界文化遺產！純金箔舍利殿倒映鏡湖池，冬日有機會遇雪金閣。',
+            bg: '1397 年室町幕府將軍足利義滿所建北山文化代表、世界文化遺產。',
+            highlights: '二三層全貼純金箔的舍利殿倒映在「鏡湖池」上，冬日有機會遇見夢幻雪金閣。',
+            famous: '京都最具國際辨識度的黃金寺廟。',
+            tip: '全程單向平緩步道約 50 分走完，門票本身就是一張寫滿吉祥字的符咒！',
+            map: '京都 金閣寺',
+            transit: '🚕 2 台計程車直達 → 嵐山核心（約 25 分，免公車轉乘罰站）'
+          },
+          {
+            time: '12:20–13:30', name: '嵐山商店街美食午餐', kind: 'meal', mealType: '🍜 午餐',
+            summary: '鯛匠 HANANA 鯛魚茶泡飯、嵐山よしむら河景蕎麥麵＋ % ARABICA 咖啡！',
+            bg: '嵐山大街匯聚京都代表性的懷石豆腐、手打蕎麥麵與精品咖啡。',
+            highlights: '推薦鯛匠 HANANA 鯛魚茶泡飯、嵐山よしむら河景蕎麥麵或京湯豆腐，飯後買桂川畔 % ARABICA 咖啡。',
+            famous: '景觀與美味兼具的嵐山能量補給。',
+            tip: '吃飽直接展開「渡月橋 → 天龍寺 → 竹林 → 野宮神社 → 和服森林」零回頭路環線！',
+            map: '嵐山よしむら',
+            transit: '🚶 步行 → 渡月橋（約 2 分）'
+          },
+          {
+            time: '13:30–14:05', name: '渡月橋', kind: 'spot',
+            summary: '橫跨桂川 155m 嵐山象徵大橋，飽覽開闊山水層巒。',
+            bg: '橫跨桂川長達 155 公尺的嵐山象徵木造外觀大橋，因龜山上皇詠嘆「似滿月過橋」得名。',
+            highlights: '開闊山水視野與遠方嵐山層巒，河岸拍全景最美。',
+            famous: '京都嵐山頭號打卡地標。',
+            tip: '河面冬季風大，記得戴上毛帽防風。',
+            map: '嵐山 渡月橋',
+            transit: '🚶 步行 → 天龍寺正門（約 5 分）'
+          },
+          {
+            time: '14:10–15:05', name: '天龍寺', kind: 'spot',
+            summary: '京都五山第一位！700 年「曹源池庭園」務必正門進、北門出！',
+            bg: '1339 年足利尊氏為撫慰後醍醐天皇創建，京都五山第一位、世界遺產。',
+            highlights: '日本最初史蹟特別名勝「曹源池庭園」，巧妙借景嵐山與龜山。',
+            famous: '歷經七百年仍完整保留原貌的池泉迴遊式名園。',
+            tip: '務必「正門進、北門出」，出北門直接無縫踏入竹林小徑少走回頭路！',
+            map: '京都 天龍寺',
+            transit: '🚶 天龍寺北門直通 → 嵐山竹林小徑（1 分）'
+          },
+          {
+            time: '15:05–15:40', name: '嵐山竹林小徑', kind: 'spot',
+            summary: '數萬根高聳入雲的翠綠孟宗竹海，入選日本聲音風景百選。',
+            bg: '從天龍寺北門延伸至大河內山莊的靜謐古道。',
+            highlights: '數萬根高聳入雲的翠綠孟宗竹夾道，風吹竹葉沙沙作響。',
+            famous: '電影《臥虎藏龍》般的夢幻竹海場景。',
+            tip: '腿痠可直接現場搭人力車拍大片零步數！',
+            map: '嵐山竹林小徑',
+            transit: '🚶 竹林中段步行 → 野宮神社（約 3 分）'
+          },
+          {
+            time: '15:40–16:10', name: '野宮神社', kind: 'spot',
+            summary: '《源氏物語》舞台！罕見黑木鳥居祈求良緣、戀愛與學業。',
+            bg: '平安時代皇女前往伊勢神宮前的齋宮淨身之地，曾出現於《源氏物語》。',
+            highlights: '全日本極罕見保留樹皮的「黑木鳥居」、撫摸祈願神石「龜石」與青苔地毯。',
+            famous: '京都求良緣、戀愛與學業最靈驗的神社之一。',
+            tip: '免費參拜，順路 25 分鐘即可完成。',
+            map: '嵐山 野宮神社',
+            transit: '🚶 步行 → 嵐電嵐山站（約 8 分）'
+          },
+          {
+            time: '16:20–16:55', name: '嵐電嵐山站「和服森林（Kimono Forest）」', kind: 'spot',
+            summary: '600 根京友禪和服光柱，16:30 傍晚點燈化作奇幻光廊！',
+            bg: '藝術家森田恭通為京福電鐵嵐山站打造的開放藝術空間。',
+            highlights: '600 根高達 2 公尺的圓柱封入鮮豔京友禪和服布料，2 月 16:30 起傍晚點燈超夢幻！',
+            famous: '免門票卻擁有極致和風美感的網美打卡站。',
+            tip: '車站旁還有付費天然溫泉足湯可暖腳！',
+            map: '嵐山 和服森林',
+            transit: '🚋 嵐電轉地鐵或計程車（約 40 分）→ 17:45 回 OMO5 京都三條 Check-in 領行李進房'
+          },
+          {
+            time: '18:30–20:00', name: '河原町／先斗町晚餐', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '步行 5–10 分即達！推薦先斗町京都壽喜燒、鴨肉料理或京都勝牛。',
+            bg: '先斗町是鴨川旁最迷人的石板花街小巷，入夜紅燈籠亮起超有氣氛。',
+            highlights: '京都壽喜燒、鴨肉料理或酥脆「京都勝牛」炸牛排。',
+            famous: '住在 OMO5 三條的最大福利就是晚上覓食選擇無限多。',
+            tip: 'OMO5 裝修期間無早餐，回飯店前順手買好明早輕食。',
+            map: '先斗町 京都'
+          }
+        ]
+      },
+      {
+        day: 9, date: '2027-02-15', displayDate: '02/15', weekday: '週一', region: 'kyoto',
+        cityKey: 'kyoto', cityLabel: '京都', shortTitle: '伏見・宇治',
+        departBadge: '🕘 08:30 輕鬆出門', isSpecialDepart: false,
+        theme: '千本鳥居・宇治百年抹茶・錦市場',
+        items: [
+          {
+            time: '07:50–08:30', name: '三條通超商／進進堂麵包輕食早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: '簡單墊胃就好，把肚子留給 10:30 宇治中村藤吉百年抹茶！',
+            bg: '三條通旁就有京都老牌麵包店進進堂與超商，快速又方便。',
+            highlights: '輕食配熱咖啡，08:30 準時從京阪三條站出發。',
+            famous: '聰明留胃攻略，才能把宇治抹茶聖代跟蕎麥麵全吃完。',
+            tip: '京阪三條站直達伏見稻荷站只要約 15 分鐘。',
+            map: '京阪 三條站',
+            transit: '🚆 08:30 京阪三條站 → 伏見稻荷站（約 15 分）'
+          },
+          {
+            time: '08:45–09:50', name: '伏見稻荷大社', kind: 'spot',
+            summary: '全國三萬座稻荷神社總本宮！走訪朱紅「千本鳥居」與狐狸繪馬。',
+            bg: '西元 711 年創建，全日本三萬座稻荷神社總本宮。',
+            highlights: '綿延山腰上萬座朱紅「千本鳥居」、狐狸造型繪馬與奧社奉拜所重輕石。',
+            famous: '長年蟬聯外國遊客最愛日本景點冠軍。',
+            tip: '拍完千本鳥居前段至奧社奉拜所即可折返，別爬稻荷山保腳力！',
+            map: '伏見稻荷大社',
+            transit: '🚆 步行至 JR 稻荷站搭 JR 奈良線 → JR 宇治站（20 分，JR 進京阪出零回頭路！）'
+          },
+          {
+            time: '10:30–11:55', name: '中村藤吉本店 宇治本店（早午餐＆抹茶聖地）', kind: 'meal', mealType: '🍜 早午餐',
+            summary: '1854 年宇治茶百年老舖！本店限定竹筒生茶果凍＆手打抹茶蕎麥麵。',
+            bg: '安政元年（1854 年）創業的宇治茶百年老舖，登錄日本重要文化景觀。',
+            highlights: '町家老宅庭院、本店限定「竹筒生茶果凍」與現煮手打抹茶蕎麥麵。',
+            famous: '宇治抹茶控一生必朝聖的殿堂級本店。',
+            tip: '出 JR 宇治南口走 1 分先抽「室內座位」號碼牌，6 人可拆 3+3 更快；掃 QR 可看叫號，若等逾 1 小時先逛平等院！',
+            map: '中村藤吉本店 宇治本店',
+            transit: '🚶 步行 → 脇本菓子店（約 3 分）'
+          },
+          {
+            time: '12:00–12:20', name: '脇本菓子店', kind: 'spot',
+            summary: '宇治橋通低調手工煎餅老舖，必買濃郁純正宇治抹茶煎餅！',
+            bg: '宇治橋通上的低調手工煎餅老舖，堅持傳統手作風味。',
+            highlights: '師傅手工烘焙、加入大量純正宇治抹茶的香脆抹茶煎餅與茶糰子。',
+            famous: '懂吃內行人才知道的高 CP 值伴手禮秘店。',
+            tip: '週一有開！店內只收現金記得備零錢。',
+            map: '脇本菓子店 宇治',
+            transit: '🚶 步行 → 平等院（約 8 分）'
+          },
+          {
+            time: '12:25–13:50', name: '平等院鳳凰堂', kind: 'spot',
+            summary: '日圓 10 元硬幣本尊！阿字池對稱倒影重現平安時代極樂淨土。',
+            bg: '1053 年藤原賴通將別墅改建而成的阿彌陀堂，世界文化遺產。',
+            highlights: '印在日圓 10 元硬幣上的紅柱白牆鳳凰堂與阿字池對稱倒影、鳳翔館國寶雲中供養菩薩像。',
+            famous: '平安時代「極樂淨土」美學的完美化身。',
+            tip: '入園第一秒先去抽「鳳凰堂內部參觀場次」，每 20 分鐘限額入場！',
+            map: '宇治 平等院鳳凰堂',
+            transit: '🚶 步行 → 朝霧橋（約 5 分）'
+          },
+          {
+            time: '13:55–14:20', name: '朝霧橋', kind: 'spot',
+            summary: '橫跨宇治川的朱紅木橋，賞清澈水景與紫式部文學雕像。',
+            bg: '橫跨宇治川銜接橘島與東岸的朱紅木橋。',
+            highlights: '宇治川清澈水景、紅橋配冬山與紫式部文學雕像。',
+            famous: '宇治最具詩意的散步與合影地標。',
+            tip: '全程平路散步超悠閒。',
+            map: '宇治 朝霧橋',
+            transit: '🚶 步行 → 宇治上神社（約 6 分）'
+          },
+          {
+            time: '14:25–15:05', name: '宇治上神社', kind: 'spot',
+            summary: '日本現存最古老神社本殿！探訪桐原水與超可愛兔子籤詩。',
+            bg: '建於約 1060 年平安後期，獲認證為「日本現存最古老神社本殿」、世界遺產。',
+            highlights: '古樸檜皮葺屋頂、宇治七名水唯一現存「桐原水」與超可愛兔子籤詩。',
+            famous: '隱身森林中的國寶級靜謐古社。',
+            tip: '16:00 關門，若團員腳累可跳過直接去搭京阪電車回市區。',
+            map: '宇治上神社',
+            transit: '🚆 步行 8 分至京阪宇治站 → 祇園四條／三條（約 35 分）'
+          },
+          {
+            time: '16:00–17:00', name: '錦市場', kind: 'spot',
+            summary: '400 年「京都人的廚房」！玉子燒、史努比茶屋、豆乳甜甜圈。',
+            bg: '擁有 400 年歷史、長約 390 公尺的京都傳統拱廊市場。',
+            highlights: '三木雞卵玉子燒、史努比茶屋、豆乳甜甜圈、漬物與現烤海鮮。',
+            famous: '被譽為「京都人的廚房」，最貼近京都日常食文化。',
+            tip: '多數店家 17:00 打烊，趁收攤前在店前立食品嚐，累了可直接回飯店休息。',
+            map: '京都 錦市場',
+            transit: '🚶 步行 → 四條河原町／新京極商圈（約 5 分）'
+          },
+          {
+            time: '18:00–19:30', name: '四條河原町／新京極商圈晚餐', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '名代豬排、京燒肉弘，飯後順逛高木批發超市採買零食！',
+            bg: '河原町與新京極是京都最熱鬧的美食與購物中心。',
+            highlights: '現磨芝麻沾醬「名代豬排」、人氣「京燒肉弘」與超便宜「高木批發超市」。',
+            famous: '離 OMO5 飯店走路只要 5 分鐘，吃飽直接回房！',
+            tip: '今晚早點休息，明天要逛二條城＋穿和服逛清水寺！',
+            map: '名代豬排 三條本店'
+          }
+        ]
+      },
+      {
+        day: 10, date: '2027-02-16', displayDate: '02/16', weekday: '週二', region: 'kyoto',
+        cityKey: 'kyoto', cityLabel: '京都', shortTitle: '和服・清水寺',
+        departBadge: '🕘 08:30 輕鬆出門', isSpecialDepart: false,
+        theme: '將軍二條城・祇園和服・清水寺下坡散步',
+        items: [
+          {
+            time: '07:50–08:30', name: '三條通老舖喫茶店早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: '前田珈琲、SMART COFFEE 昭和老派喫茶或超商早餐。',
+            bg: '三條通周邊保留了京都最迷人的老牌手沖喫茶文化。',
+            highlights: '香濃手沖咖啡配法式吐司或厚切吐司，悠閒開啟京都古蹟日。',
+            famous: '京都必體驗的昭和復古晨間儀式感。',
+            tip: '08:30 出發搭地下鐵東西線 3 站直達二條城前站（約 12 分）。',
+            map: 'SMART COFFEE 京都',
+            transit: '🚇 08:30 地下鐵東西線「三條京阪」→「二條城前站」（約 12 分）'
+          },
+          {
+            time: '08:45–10:15', name: '二條城', kind: 'spot',
+            summary: '見證「大政奉還」的世界遺產！踩國寶二之丸御殿「鶯張地板」。',
+            bg: '1603 年德川家康興建的京都居所、見證 1867 年「大政奉還」歷史轉捩點的世界遺產。',
+            highlights: '金碧雕飾「唐門」、國寶「二之丸御殿」踩踏會發出黃鶯鳴叫防刺客的「鶯張地板」、狩野派屏風畫與二之丸庭園。',
+            famous: '親眼見證幕府興衰的最完整平城御殿。',
+            tip: '08:45 準時開門！⚠️ 2/16 僅需另預約的本丸御殿休殿，主力的二之丸御殿與全區完全開放；御殿內須脫鞋請穿厚襪！',
+            map: '京都 二條城',
+            transit: '🚕 地下鐵或 2 台計程車 → 祇園（約 12 分）'
+          },
+          {
+            time: '10:35–12:00', name: '璃光和服出租 祇園店', kind: 'spot',
+            summary: '祇園高評價質感和服變身！專人著裝＋精緻編髮，中文超友善。',
+            bg: '祇園高評價質感和服專賣店，款式細緻含蕾絲、大正浪漫與古典花色。',
+            highlights: '專人細心著裝＋日式髮型設計約 1–1.5 小時，出門就是祇園古街。',
+            famous: '台灣旅客口碑極佳、中文溝通順暢的京都和服愛店。',
+            tip: '2 月極冷務必穿 V 領發熱衣＋暖暖包，強烈建議配自家短靴或素色球鞋取代木屐；最晚 17:30 前歸還，逾時每 5 分鐘罰 ¥1,100／人！',
+            map: '璃光和服出租 祇園店',
+            transit: '🚶 步行 → 祇園周邊餐廳（約 3 分）'
+          },
+          {
+            time: '12:00–13:00', name: '祇園周邊輕食午餐', kind: 'meal', mealType: '🍜 午餐',
+            summary: '穿和服前或換完在祇園先吃不易噴汁的京烏龍麵、親子丼或茶寮都路里！',
+            bg: '祇園四條周邊有許多清爽優雅的京都和食與抹茶茶屋。',
+            highlights: '滑嫩親子丼、京烏龍麵或茶寮都路里，吃飽再搭車上清水寺最優雅。',
+            famous: '穿和服用餐首重清爽不易弄髒，這幾款最安全。',
+            tip: '吃完直接從祇園叫 2 台計程車載到清水坂上方，省去穿和服爬陡坡！',
+            map: '祇園 四條',
+            transit: '🚕 祇園叫 2 台計程車直上清水坂上方（約 8 分，省去穿和服爬陡坡！）'
+          },
+          {
+            time: '13:10–15:30', name: '清水寺', kind: 'spot',
+            summary: '京都第一名剎！不用一根釘子的國寶「清水舞台」與音羽瀑布。',
+            bg: '西元 778 年創建、坐落音羽山腰的京都第一名剎，世界文化遺產。',
+            highlights: '完全不用一根釘子以 139 根巨木架起的懸空國寶「清水舞台」、祈求學業戀愛長壽的「音羽瀑布」與三重塔。',
+            famous: '京都最具代表性的古都風景明信片。',
+            tip: '搭車直上後拍完清水舞台，接續全程走下坡最優雅省力！',
+            map: '京都 清水寺',
+            transit: '🚶 全程純下坡漫步 → 三年坂 → 二年坂 → 八坂神社'
+          },
+          {
+            time: '15:30–17:00', name: '三年坂（產寧坂）→ 二年坂 → 八坂神社', kind: 'spot',
+            summary: '穿和服出片率 100%！法觀寺八坂之塔同框與榻榻米星巴克。',
+            bg: '保留江戶風情石板階梯與木造町家的京都重要傳統建造物群保存區。',
+            highlights: '法觀寺八坂之塔絕佳同框角度、榻榻米星巴克、抹茶泡芙與吉卜力小店。',
+            famous: '穿和服拍照出片率 100% 的京都靈魂街道。',
+            tip: '務必於 17:15 前準時回到祇園璃光和服歸還，避免逾時罰款！',
+            map: '二年坂 京都',
+            transit: '🚶 歸還和服後漫步 → 花見小路 → 白川巽橋夜拍 → 先斗町'
+          },
+          {
+            time: '18:00–19:45', name: '花見小路＆白川巽橋夜拍 → 先斗町京都告別晚餐', kind: 'meal', mealType: '🍽️ 晚餐',
+            summary: '賞完祇園絕美夜色，在先斗町／木屋町享用京都最後一晚慶功大餐！',
+            bg: '入夜後的祇園花見小路與白川巽橋是京都最具古韻的浪漫散步道。',
+            highlights: '拍完夜景走過鴨川到先斗町或木屋町，舉杯慶祝 11 日完美旅程！',
+            famous: '為整趟九州 × 關西行畫下最難忘的夜晚句點。',
+            tip: '花見小路私人巷弄禁止攝影，請留意現場告示牌。',
+            map: '白川巽橋 京都'
+          }
+        ]
+      },
+      {
+        day: 11, date: '2027-02-17', displayDate: '02/17', weekday: '週三', region: 'kyoto',
+        cityKey: 'kyoto', cityLabel: '京都', shortTitle: '悠閒返台',
+        departBadge: '🕘 09:00 睡飽出門', isSpecialDepart: false,
+        theme: '京都悠閒收尾・關西機場返程',
+        items: [
+          {
+            time: '08:30–09:30', name: '整理行李寄放 OMO5 → 鴨川晨間咖啡廳早餐', kind: 'meal', mealType: '🍳 早餐',
+            summary: '睡飽退房寄放行李，在 SMART COFFEE 或 Kurasu 享受京都最後早晨！',
+            bg: '返程日不趕行程，慢慢品味鴨川晨光與京都精品咖啡。',
+            highlights: 'SMART COFFEE 經典喫茶或 Kurasu 精品手沖咖啡悠閒早餐。',
+            famous: '最Chill的京都收尾節奏。',
+            tip: '若 2/14 沒買到京都御苑錢包，也可這天 08:30 最後補搶一次！',
+            map: '鴨川 三條大橋',
+            transit: '🚶 步行 → 新京極・寺町通商店街（約 5 分）'
+          },
+          {
+            time: '09:45–12:00', name: '新京極・寺町通商店街最後補貨', kind: 'spot',
+            summary: '全遮雨棚平地商圈，最後補買藥妝零食與京菓子伴手禮！',
+            bg: '緊鄰 OMO5 京都三條的歷史拱廊商店街，逛起來完全不受天氣影響。',
+            highlights: '藥妝補貨、宇治茶、和風雜貨與各式京都零食一次買齊。',
+            famous: '離飯店步行僅 5 分鐘，買完直接塞進大行李箱最順手。',
+            tip: '回 OMO5 領 6 咖大行李後，門口叫 2 台計程車 15 分直殺 JR 京都站！',
+            map: '新京極商店街',
+            transit: '🚕 回 OMO5 領 6 咖行李 → 門口叫 2 台計程車直殺 JR 京都站（約 15 分）'
+          },
+          {
+            time: '12:45–14:00', name: '京都車站 10F「京都拉麵小路」＋ 八條口 ASTY 京都', kind: 'meal', mealType: '🍜 午餐',
+            summary: '大啖全日本 9 大流派拉麵，順用 ASTY 滿 ¥3,000 現折 ¥300 券掃貨！',
+            bg: '京都車站大樓 10F 匯集全日本 9 大流派人氣拉麵名店。',
+            highlights: '熱騰騰拉麵壓軸午餐，餐後於八條口 ASTY 京都最後掃京都伴手禮（出示券滿 ¥3,000 現折 ¥300！）。',
+            famous: '搭 HARUKA 去機場前最方便美味的一站。',
+            tip: '搭車前預留 15 分鐘前往 30 號月台候車。',
+            map: '京都拉麵小路',
+            transit: '🚆 JR 京都站 30 號月台搭「JR HARUKA 特急」直達關西機場 T1（約 75–80 分）'
+          },
+          {
+            time: '15:30 起', name: '關西機場 KIX 出境・海關退稅・免稅取貨返台', kind: 'transport',
+            summary: '先辦海關免稅查驗再託運 → 秒領 KIX 預訂免稅品 → JCB 貴賓室候機！',
+            bg: '關西國際機場 T1 國際線出境區全面翻新，購物與候機體驗大升級。',
+            highlights: '過出境審查後至 T1「KIX DUTY FREE」秒領線上預訂免稅品，並持 JCB 實體卡免費進貴賓室候機返台！',
+            famous: '善用線上預訂＋貴賓室，讓返台最後一哩路也超優雅。',
+            tip: '⚠️ 2026/11 新制：有買免稅品務必「先至海關查驗再託運」！記得帶 JCB 實體卡（手機綁卡不認）。',
+            map: '關西國際機場'
+          }
+        ]
+      }
+    ];
+
+    // 5. 行程表渲染與互動
+    const itState = { region: 'all', search: '', mealOnly: false, compact: false };
+    let weatherCache = {};
+
+    function renderDayPills(days) {
+      document.getElementById('day-pills').innerHTML = days.map(d => `
+        <button onclick="scrollToDay(${d.day})" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-washi hover:bg-indigoDeep hover:text-white border border-stone-200 text-[11px] font-bold text-indigoDeep transition">
+          <span>D${d.day}</span>
+          <span class="opacity-70 font-medium">${d.displayDate}</span>
+          <span class="hidden sm:inline opacity-85 font-medium">${d.shortTitle}</span>
+        </button>
+      `).join('');
+    }
+
+    function scrollToDay(dayNum) {
+      const target = document.getElementById(`day-sec-${dayNum}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderItinerary() {
+      const kw = itState.search.trim().toLowerCase();
+      const filteredDays = ITINERARY_DATA
+        .filter(d => itState.region === 'all' || d.region === itState.region)
+        .map(d => {
+          const items = d.items.filter(item => {
+            if (itState.mealOnly && item.kind !== 'meal') return false;
+            if (!kw) return true;
+            const hay = [item.name, item.summary, item.bg, item.highlights, item.famous, item.tip, item.transit || '', d.theme, d.cityLabel, `day ${d.day}`, `d${d.day}`].join(' ').toLowerCase();
+            return hay.includes(kw);
+          });
+          return { ...d, items };
+        })
+        .filter(d => d.items.length > 0);
+
+      const listEl = document.getElementById('itinerary-list');
+      const emptyEl = document.getElementById('itinerary-empty');
+
+      if (filteredDays.length === 0) {
+        listEl.innerHTML = '';
+        document.getElementById('day-pills').innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      renderDayPills(filteredDays);
+
+      listEl.innerHTML = filteredDays.map(d => {
+        const rm = REGION_META[d.region];
+        const w = weatherCache[d.date];
+        const departCls = d.isSpecialDepart
+          ? 'bg-rose-100 text-brick border-rose-300'
+          : 'bg-emerald-50 text-matcha border-emerald-200';
+        const weatherPillHtml = w
+          ? `<button onclick="switchMainTab('weather')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 border border-stone-200 text-xs font-bold text-indigoDeep hover:border-champagne transition shadow-sm" title="點擊查看完整行程日天氣">
+              <span>${w.icon}</span>
+              <span class="tabular-nums">${w.min}°–${w.max}°C</span>
+              ${w.isLive ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>' : ''}
+            </button>`
+          : `<span class="text-[11px] text-stone-400">🌤️ 載入天氣...</span>`;
+
+        const cardsHtml = d.items.map((item, idx) => {
+          const isMeal = item.kind === 'meal';
+          const isTransport = item.kind === 'transport';
+          const cardBorder = isMeal
+            ? 'border-amberMeal/80 bg-gradient-to-br from-amber-50/60 via-white to-white ring-1 ring-amber-200/60'
+            : (isTransport ? 'border-slate-200 bg-slate-50/60' : 'border-stone-200/90 bg-white');
+          const badgeHtml = isMeal
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amberMeal text-white shadow-sm">${item.mealType}</span>`
+            : (isTransport
+              ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">🚆 交通 / 移動</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-washi text-indigoDeep border border-stone-200">📍 精選景點</span>`);
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.map || item.name)}`;
+
+          const transitHtml = item.transit ? `
+            <div class="flex items-center gap-2 pl-5 sm:pl-7 py-2 text-xs font-semibold text-indigoDeep/80">
+              <div class="w-0.5 h-6 bg-stone-300 rounded-full shrink-0"></div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 border border-stone-200/90">
+                <span>${item.transit}</span>
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <div>
+              <article class="spot-card rounded-2xl border ${cardBorder} p-4 sm:p-5 shadow-soft hover:shadow-card-hover transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold ${isMeal ? 'bg-amberMeal text-white' : rm.numBg}">${idx + 1}</span>
+                    <span class="text-xs font-bold text-indigoDeep bg-stone-100 px-2.5 py-0.5 rounded-md tabular-nums">${item.time}</span>
+                    ${badgeHtml}
+                  </div>
+                  <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="map-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-indigoDeep/85 bg-washi hover:bg-stone-100 border border-stone-200 transition">
+                    <span>📍 Google 地圖</span>
+                  </a>
+                </div>
+
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-indigoDeep leading-snug mb-1">${item.name}</h3>
+                <p class="text-xs sm:text-sm font-semibold ${isMeal ? 'text-amber-800' : 'text-brick'} mb-3">${item.summary}</p>
+
+                <!-- 4 格深度結構化介紹（精簡模式隱藏） -->
+                <div class="spot-detail-grid grid grid-cols-1 md:grid-cols-3 gap-2.5 mb-2.5">
+                  <div class="bg-washi rounded-xl p-3 border border-stone-200/75">
+                    <div class="text-[11px] font-bold text-indigoDeep mb-1">📖 背景</div>
+                    <p class="text-xs text-stone-600 leading-relaxed">${item.bg}</p>
+                  </div>
+                  <div class="bg-washi rounded-xl p-3 border border-stone-200/75">
+                    <div class="text-[11px] font-bold text-indigoDeep mb-1">✨ 必看亮點</div>
+                    <p class="text-xs text-stone-600 leading-relaxed">${item.highlights}</p>
+                  </div>
+                  <div class="bg-washi rounded-xl p-3 border border-stone-200/75">
+                    <div class="text-[11px] font-bold text-indigoDeep mb-1">🏆 為何出名</div>
+                    <p class="text-xs text-stone-600 leading-relaxed">${item.famous}</p>
+                  </div>
+                </div>
+
+                <div class="spot-tip-box flex items-start gap-2 bg-amber-50/80 border border-amber-200/80 rounded-xl px-3.5 py-2.5 text-xs text-stone-700 leading-relaxed">
+                  <span class="shrink-0 font-bold text-amber-900">💡 實戰貼士：</span>
+                  <span>${item.tip}</span>
+                </div>
+              </article>
+              ${transitHtml}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section id="day-sec-${d.day}" class="day-section space-y-3.5">
+            <div class="rounded-2xl border ${rm.border} bg-gradient-to-r ${rm.bg} p-4 sm:p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-serif text-xl sm:text-2xl font-black text-indigoDeep">Day ${d.day}</span>
+                  <span class="text-sm sm:text-base font-bold text-stone-600">${d.displayDate}（${d.weekday}）</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${departCls}">${d.departBadge}</span>
+                </div>
+                <div>${weatherPillHtml}</div>
+              </div>
+              <h2 class="font-serif text-base sm:text-lg font-bold text-indigoDeep">${d.theme}</h2>
+            </div>
+            <div class="space-y-1">${cardsHtml}</div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.region-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        itState.region = btn.dataset.region;
+        document.querySelectorAll('.region-btn').forEach(b => {
+          const act = b === btn;
+          b.className = act
+            ? 'region-btn active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-indigoDeep text-white shadow-sm'
+            : 'region-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-washi text-stone-600 border border-stone-200 hover:border-indigoDeep';
+        });
+        renderItinerary();
+      });
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const clearSearch = document.getElementById('clear-search');
+    searchInput.addEventListener('input', e => {
+      itState.search = e.target.value;
+      clearSearch.classList.toggle('hidden', !itState.search);
+      renderItinerary();
+    });
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      itState.search = '';
+      clearSearch.classList.add('hidden');
+      renderItinerary();
+    });
+
+    function toggleMealOnly() {
+      itState.mealOnly = !itState.mealOnly;
+      const btn = document.getElementById('meal-only-btn');
+      btn.className = itState.mealOnly
+        ? 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-amberMeal text-white border border-amberMeal shadow-sm transition'
+        : 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition';
+      renderItinerary();
+    }
+
+    function toggleCompactMode() {
+      itState.compact = !itState.compact;
+      document.body.classList.toggle('compact-mode', itState.compact);
+      const btn = document.getElementById('compact-toggle-btn');
+      btn.textContent = itState.compact ? '📖 深度導覽' : '📋 精簡時間表';
+      btn.className = itState.compact
+        ? 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-indigoDeep text-white border border-indigoDeep shadow-sm transition'
+        : 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-washi text-indigoDeep border border-stone-300 hover:bg-stone-100 transition';
+    }
+
+    function resetItineraryFilters() {
+      itState.region = 'all';
+      itState.search = '';
+      itState.mealOnly = false;
+      searchInput.value = '';
+      clearSearch.classList.add('hidden');
+      document.getElementById('meal-only-btn').className = 'shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition';
+      document.querySelectorAll('.region-btn').forEach(b => {
+        const isAll = b.dataset.region === 'all';
+        b.className = isAll
+          ? 'region-btn active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-indigoDeep text-white shadow-sm'
+          : 'region-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition bg-washi text-stone-600 border border-stone-200 hover:border-indigoDeep';
+      });
+      renderItinerary();
+    }
+
+    // 6. 行程日天氣系統（嚴格只顯示 2027/02/07–02/17，絕不顯示今日天氣）
+    const CITY_COORDS = {
+      kitakyushu: { name: '北九州', lat: 33.8834, lon: 130.8751, baseMin: 4, baseMax: 11, icon: '⛅', wear: '門司港與皿倉山海風強勁，必備防風羽絨、圍巾、毛帽與手套。' },
+      fukuoka:    { name: '福岡',   lat: 33.5902, lon: 130.4017, baseMin: 5, baseMax: 12, icon: '🌤️', wear: '洋蔥式穿搭！室內商場與電車暖氣強，發熱衣＋好穿脫外套最實用。' },
+      nara:       { name: '奈良',   lat: 34.6851, lon: 135.8048, baseMin: 2, baseMax: 10, icon: '🌤️', wear: '奈良公園與春日大社林間較陰涼，建議口袋備妥手握與貼式暖暖包。' },
+      osaka:      { name: '大阪',   lat: 34.6937, lon: 135.5023, baseMin: 3, baseMax: 10, icon: '🌤️', wear: 'USJ 靠海體感偏冷，排隊必備暖暖包與毛帽；心齋橋逛街方便穿脫即可。' },
+      himeji:     { name: '姬路',   lat: 34.8151, lon: 134.6853, baseMin: 2, baseMax: 10, icon: '⛅', wear: '姬路城天守閣無暖氣且須脫鞋，務必穿厚襪子防木地板冰冷！' },
+      kyoto:      { name: '京都',   lat: 35.0116, lon: 135.7681, baseMin: 1, baseMax: 9,  icon: '❄️', wear: '京都盆地冬季最凍！穿和服必搭 V 領發熱衣與發熱褲，二條城也須厚襪。' }
+    };
+
+    function wmoToIcon(code) {
+      if (code === 0) return '☀️';
+      if (code <= 2) return '🌤️';
+      if (code === 3) return '☁️';
+      if (code <= 48) return '🌫️';
+      if (code <= 67) return '🌧️';
+      if (code <= 77) return '❄️';
+      if (code <= 82) return '🌦️';
+      return '⛈️';
+    }
+
+    async function fetchTripWeather(manual = false) {
+      const badge = document.getElementById('weather-mode-badge');
+      // 先載入二月上旬歷年氣候基準
+      ITINERARY_DATA.forEach(d => {
+        const c = CITY_COORDS[d.cityKey];
+        weatherCache[d.date] = { icon: c.icon, min: c.baseMin, max: c.baseMax, pop: 25, isLive: false, wear: c.wear };
+      });
+
+      let liveCount = 0;
+      try {
+        const uniqueKeys = [...new Set(ITINERARY_DATA.map(d => d.cityKey))];
+        const results = {};
+        await Promise.all(uniqueKeys.map(async key => {
+          const c = CITY_COORDS[key];
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
+          const res = await fetch(url);
+          if (res.ok) results[key] = await res.json();
+        }));
+
+        // 嚴格比對 daily.time 是否包含 2027-02-07 ~ 2027-02-17，絕不使用今日資料
+        ITINERARY_DATA.forEach(d => {
+          const data = results[d.cityKey];
+          if (data && data.daily && Array.isArray(data.daily.time)) {
+            const idx = data.daily.time.indexOf(d.date);
+            if (idx !== -1) {
+              weatherCache[d.date] = {
+                icon: wmoToIcon(data.daily.weathercode[idx]),
+                min: Math.round(data.daily.temperature_2m_min[idx]),
+                max: Math.round(data.daily.temperature_2m_max[idx]),
+                pop: data.daily.precipitation_probability_max[idx] ?? 20,
+                isLive: true,
+                wear: CITY_COORDS[d.cityKey].wear
+              };
+              liveCount++;
+            }
+          }
+        });
+      } catch (e) {
+        // 離線或失敗時靜默使用二月氣候基準
+      }
+
+      if (liveCount > 0) {
+        badge.textContent = `🟢 2027 即時預報（已涵蓋 ${liveCount}/11 天）`;
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-matcha border border-emerald-200';
+      } else {
+        badge.textContent = '📊 二月氣候基準（1/23 起自動切換實時預報）';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+      }
+
+      renderWeatherCards();
+      renderItinerary();
+      if (manual) showToast('🌤️ 已完成 2/7–2/17 行程日天氣檢查！');
+    }
+
+    function renderWeatherCards() {
+      document.getElementById('weather-cards-grid').innerHTML = ITINERARY_DATA.map(d => {
+        const w = weatherCache[d.date];
+        const statusTag = w.isLive
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-matcha border border-emerald-200">🟢 2027 即時預報</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-washi text-stone-500 border border-stone-200">📊 二月氣候基準</span>';
+
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-soft flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-serif font-bold text-sm text-indigoDeep">Day ${d.day} · ${d.displayDate}（${d.weekday}）</span>
+                ${statusTag}
+              </div>
+              <div class="flex items-center justify-between bg-washi rounded-xl px-3.5 py-3 border border-stone-200/70 mb-2.5">
+                <div>
+                  <div class="text-[11px] font-bold text-stone-500">所在城市</div>
+                  <div class="font-serif text-base font-bold text-indigoDeep">${d.cityLabel}</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-2xl leading-none mb-1">${w.icon}</div>
+                  <div class="text-sm font-black text-indigoDeep tabular-nums">${w.min}° – ${w.max}°C</div>
+                  <div class="text-[11px] text-sky-700 font-semibold">☔ 降雨機率約 ${w.pop}%</div>
+                </div>
+              </div>
+            </div>
+            <div class="text-xs text-stone-600 leading-relaxed bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5">
+              <strong class="text-amber-900">🧥 穿搭建議：</strong>${w.wear}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 7. 店員直示優惠券（10 張實測有效 URL ＋ 一鍵複製折扣碼）
+    const COUPONS_DATA = [
+      {
+        cat: 'donki', name: '唐吉訶德 Don Quijote（全國／MEGA 新世界店）',
+        bigDiscount: '17%', subDiscount: '免稅10%+7%',
+        cond: '滿 ¥11,000(含稅)折 5%、滿 ¥33,000(含稅)折 7%',
+        valid: '無期限（2/7–2/17 有效）',
+        note: '退稅手續費 ¥0、每支手機每日限用 1 次，結帳需連網操作不可截圖。',
+        url: 'https://www.letsgojp.com/coupon/288199/'
+      },
+      {
+        cat: 'drug', name: '大國藥妝 Daikoku Drug',
+        bigDiscount: '18%', subDiscount: '免稅10%+8%',
+        cond: '未稅滿 ¥5,000 折 3%、¥30,000 折 5%、¥50,000 折 8%',
+        valid: '2027 有效',
+        note: '結帳直接手機出示條碼給店員掃描。',
+        url: 'https://www.letsgojp.com/coupon/336446/'
+      },
+      {
+        cat: 'drug', name: 'SUNDRUG 尚都樂客藥妝',
+        bigDiscount: '18%', subDiscount: '免稅10%+8%',
+        cond: '滿 ¥10,000 折 3%、¥30,000 折 5%、¥50,000 折 8%',
+        valid: '2027 有效',
+        note: '7 人湊單超容易滿 5 萬直接拿滿 8% 折扣！',
+        url: 'https://www.letsgojp.com/coupon/603299/'
+      },
+      {
+        cat: 'drug', name: 'SUGI 杉藥局',
+        bigDiscount: '18%', subDiscount: '免稅10%+8%',
+        cond: '含稅滿 ¥10,000 折 4%、¥30,000 折 6%、¥50,000 折 8%',
+        valid: '2027 有效',
+        note: '心齋橋／京都皆有多家分店。',
+        url: 'https://www.letsgojp.com/coupon/580582/'
+      },
+      {
+        cat: 'drug', name: '松本清／Cocokarafine 藥妝',
+        bigDiscount: '17%', subDiscount: '免稅10%+7%',
+        cond: '未稅滿 ¥10,000 折 3%、¥30,000 折 5%、¥50,000 折 7%',
+        valid: '效期至 2027/03/31',
+        note: '退稅扣 3.3% 手續費，頁內含兩品牌條碼。',
+        url: 'https://www.letsgojp.com/coupon/379869/'
+      },
+      {
+        cat: 'elec', name: 'Bic Camera／KOJIMA 電器',
+        bigDiscount: '17%', subDiscount: '免稅10%+7%',
+        cond: '家電 3C 7%、藥妝食品 5%、清酒 3%',
+        valid: '2027 有效',
+        note: '大丸心齋橋南館 2F 即有分店，逛完寶可夢 DX 順掃！',
+        url: 'https://www.letsgojp.com/coupon/1618/'
+      },
+      {
+        cat: 'elec', name: 'EDION 愛電王電器',
+        bigDiscount: '17%', subDiscount: '免稅10%+7%',
+        cond: '家電相機手錶 7%、藥妝食品 5%',
+        valid: '效期至 2027/12/31',
+        note: '結帳須請店員同時掃描 ①② 兩組條碼（難波本店／京都河原町本店）。',
+        url: 'https://osaka.letsgojp.com/coupon/389838/'
+      },
+      {
+        cat: 'dept', name: '大丸百貨（心齋橋店／梅田店）',
+        bigDiscount: '95折', subDiscount: '+¥2,000餐券',
+        cond: '含稅滿 ¥3,000 享 5% OFF；同日單店退稅滿 ¥100,000 加送 ¥2,000 美食券',
+        valid: '效期至 2027/08/31',
+        note: '寶可夢、任天堂與部分精品除外。',
+        url: 'https://osaka.letsgojp.com/coupon/579061/'
+      },
+      {
+        cat: 'airport', name: 'KIX DUTY FREE 關西機場線上預訂（新會員）',
+        bigDiscount: '3%OFF', subDiscount: '免稅再折',
+        cond: '線上預訂免稅價再折 3%，過出境審查於 T1 秒領',
+        valid: '2/7–2/17 有效',
+        note: '閃避 2026/11 新制海關退稅排隊！結帳輸入折扣碼 kdfnew3。',
+        url: 'https://www.kixdutyfree.jp/tw/promo-sale-allproduct-newcustomer.html',
+        code: 'kdfnew3'
+      },
+      {
+        cat: 'airport', name: 'KIX DUTY FREE 關西機場線上預訂（虎航旅客專屬）',
+        bigDiscount: '5%OFF', subDiscount: '免稅再折',
+        cond: '搭台灣虎航旅客適用，線上預訂免稅價再折 5% 折幅更殺！',
+        valid: '效期至 2027/03/31',
+        note: '結帳輸入折扣碼 TIGERKIX5W，出境後秒領伴手禮。',
+        url: 'https://www.kixdutyfree.jp/tw/sale-tigerairtaiwan-alluser-2607.html',
+        code: 'TIGERKIX5W'
+      }
+    ];
+
+    let activeCouponCat = 'all';
+    function filterCoupons(cat) {
+      activeCouponCat = cat;
+      document.querySelectorAll('.coupon-cat-btn').forEach(b => {
+        const act = b.dataset.cat === cat;
+        b.className = act
+          ? 'coupon-cat-btn active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigoDeep text-white shadow-sm'
+          : 'coupon-cat-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200 hover:border-indigoDeep';
+      });
+      renderCoupons();
+    }
+
+    function renderCoupons() {
+      const list = activeCouponCat === 'all' ? COUPONS_DATA : COUPONS_DATA.filter(c => c.cat === activeCouponCat);
+      document.getElementById('coupons-grid').innerHTML = list.map(c => `
+        <div class="coupon-ticket bg-white rounded-2xl border border-stone-200/90 shadow-soft hover:shadow-card-hover transition overflow-hidden flex flex-col sm:flex-row">
+          <!-- 左側折價券大字徽章 -->
+          <div class="sm:w-28 bg-gradient-to-br from-brick to-rose-700 text-white p-3.5 flex sm:flex-col items-center justify-between sm:justify-center text-center shrink-0 border-b sm:border-b-0 sm:border-r-2 border-dashed border-white/40">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-black leading-none">${c.bigDiscount}</div>
+              <div class="text-[11px] font-bold text-amber-200 mt-1">${c.subDiscount}</div>
+            </div>
+            <span class="sm:mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">2/7–2/17</span>
+          </div>
+
+          <!-- 右側明細與按鈕 -->
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h3 class="font-serif text-sm sm:text-base font-bold text-indigoDeep leading-snug">${c.name}</h3>
+              </div>
+              <div class="text-[11px] font-bold text-matcha">✅ ${c.valid}</div>
+              <p class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200/70 rounded-lg px-2.5 py-1.5">${c.cond}</p>
+              <p class="text-xs text-stone-500 leading-relaxed">${c.note}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-indigoDeep text-white text-xs font-bold hover:opacity-90 transition">
+                📱 開啟店員掃描券面 ↗
+              </a>
+              ${c.code ? `
+                <button onclick="copyTextFallback('${c.code}', '✅ 已複製折扣碼：${c.code}')" class="px-3 py-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-100 transition">
+                  📋 複製 ${c.code}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 8. 個人打包清單（純個人必帶物品・localStorage 自動存檔）
+    const PACKING_STORAGE_KEY = 'kyushu_kansai_2027_personal_packing_v2';
+    const PACKING_CAT_META = {
+      docs:    { title: '🛂 證件與金流', border: 'border-l-indigoDeep' },
+      tech:    { title: '📱 3C 與網路', border: 'border-l-sky-600' },
+      clothes: { title: '🧥 2 月防寒衣物', border: 'border-l-brick' },
+      meds:    { title: '💊 個人藥品與保養', border: 'border-l-matcha' },
+      misc:    { title: '🎒 實用旅遊小物', border: 'border-l-amberMeal' }
+    };
+
+    const DEFAULT_PACKING_ITEMS = [
+      { id: 'd1', cat: 'docs', text: '護照正本（確認效期 6 個月以上）', done: false },
+      { id: 'd2', cat: 'docs', text: '日幣現金（含 ¥1,000 小鈔給北九州巴士／御苑錢包／木津市場）', done: false },
+      { id: 'd3', cat: 'docs', text: '海外高回饋信用卡（大戶卡等）', done: false },
+      { id: 'd4', cat: 'docs', text: 'JCB 實體卡（進機場免費貴賓室用，手機綁卡不認）', done: false },
+      { id: 'd5', cat: 'docs', text: '手機綁定交通 IC 卡（Suica / ICOCA / 感應信用卡）', done: false },
+      { id: 'd6', cat: 'docs', text: '身分證與 2 吋備用證件照 2 張', done: false },
+      { id: 'd7', cat: 'docs', text: 'Visit Japan Web 截圖', done: false },
+
+      { id: 't1', cat: 'tech', text: '日本 eSIM / SIM 卡（確認設定方式）', done: false },
+      { id: 't2', cat: 'tech', text: '行動電源（限隨身手提，標示 Wh 容量不可託運）', done: false },
+      { id: 't3', cat: 'tech', text: '快充頭＋充電線（日本雙孔扁插與台灣相同免轉接頭）', done: false },
+      { id: 't4', cat: 'tech', text: '自拍棒／耳機', done: false },
+      { id: 't5', cat: 'tech', text: '台灣先下載註冊並綁卡的 GO 叫車 App（收簡訊驗證用）', done: false },
+
+      { id: 'c1', cat: 'clothes', text: '發熱衣褲（穿和服必備 V 領款）', done: false },
+      { id: 'c2', cat: 'clothes', text: '防風保暖大衣／羽絨衣', done: false },
+      { id: 'c3', cat: 'clothes', text: '中層毛衣或刷毛衣', done: false },
+      { id: 'c4', cat: 'clothes', text: '圍巾＋毛帽＋觸控手套', done: false },
+      { id: 'c5', cat: 'clothes', text: '好走防滑運動鞋或短靴（穿和服也能直接穿！）', done: false },
+      { id: 'c6', cat: 'clothes', text: '厚襪子多雙（二條城／姬路城須脫鞋木地板極冰）', done: false },
+      { id: 'c7', cat: 'clothes', text: '貼式＋握式暖暖包', done: false },
+      { id: 'c8', cat: 'clothes', text: '睡衣與個人盥洗包（渡輪大浴場／民宿用）', done: false },
+
+      { id: 'm1', cat: 'meds', text: '個人常備藥（感冒／腸胃／止痛／暈船藥搭名門大洋渡輪用）', done: false },
+      { id: 'm2', cat: 'meds', text: '高保濕護唇膏與護手霜（日本 2 月室內暖氣極乾）', done: false },
+      { id: 'm3', cat: 'meds', text: '休足時間或痠痛貼布', done: false },
+      { id: 'm4', cat: 'meds', text: '隱形眼鏡與保養液', done: false },
+      { id: 'm5', cat: 'meds', text: '口罩', done: false },
+
+      { id: 'x1', cat: 'misc', text: '摺疊購物袋（日本塑膠袋皆須付費）', done: false },
+      { id: 'x2', cat: 'misc', text: '輕便摺疊傘', done: false },
+      { id: 'x3', cat: 'misc', text: '行李秤', done: false },
+      { id: 'x4', cat: 'misc', text: '透明夾鏈袋（放 ¥100／¥500 零錢與收據）', done: false },
+      { id: 'x5', cat: 'misc', text: '隨身保溫杯', done: false }
+    ];
+
+    let packingItems = [];
+    function loadPacking() {
+      try {
+        const saved = localStorage.getItem(PACKING_STORAGE_KEY);
+        packingItems = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_PACKING_ITEMS));
+      } catch (e) {
+        packingItems = JSON.parse(JSON.stringify(DEFAULT_PACKING_ITEMS));
+      }
+      renderPacking();
+    }
+
+    function savePacking() {
+      try { localStorage.setItem(PACKING_STORAGE_KEY, JSON.stringify(packingItems)); } catch (e) {}
+    }
+
+    function renderPacking() {
+      const total = packingItems.length;
+      const done = packingItems.filter(i => i.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('packing-progress-text').textContent = `已完成 ${done} / ${total} 項`;
+      document.getElementById('packing-progress-pct').textContent = `${pct}%`;
+      document.getElementById('packing-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('packing-categories-grid').innerHTML = Object.keys(PACKING_CAT_META).map(catKey => {
+        const meta = PACKING_CAT_META[catKey];
+        const items = packingItems.filter(i => i.cat === catKey);
+        const catDone = items.filter(i => i.done).length;
+
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200/90 border-l-4 ${meta.border} p-4 shadow-soft">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif text-sm sm:text-base font-bold text-indigoDeep">${meta.title}</h3>
+              <span class="text-xs font-bold text-stone-400 tabular-nums">${catDone}/${items.length}</span>
+            </div>
+            <div class="space-y-2">
+              ${items.map(item => `
+                <div class="flex items-start justify-between gap-2 group">
+                  <label class="flex items-start gap-2.5 cursor-pointer flex-1 text-xs sm:text-sm leading-relaxed">
+                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="togglePackingItem('${item.id}')" class="mt-1 w-4 h-4 rounded accent-matcha cursor-pointer shrink-0">
+                    <span class="${item.done ? 'line-through text-stone-400' : 'text-indigoDeep'} transition">${item.text}</span>
+                  </label>
+                  <button onclick="deletePackingItem('${item.id}')" class="text-stone-300 hover:text-brick text-xs px-1 opacity-70 sm:opacity-0 group-hover:opacity-100 transition" title="刪除">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePackingItem(id) {
+      const item = packingItems.find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        savePacking();
+        renderPacking();
+      }
+    }
+
+    function deletePackingItem(id) {
+      packingItems = packingItems.filter(i => i.id !== id);
+      savePacking();
+      renderPacking();
+      showToast('🗑️ 已移除項目');
+    }
+
+    function addCustomPackingItem(e) {
+      e.preventDefault();
+      const input = document.getElementById('custom-pack-input');
+      const cat = document.getElementById('custom-pack-cat').value;
+      const val = input.value.trim();
+      if (!val) return;
+      packingItems.push({ id: 'u_' + Date.now(), cat, text: val, done: false });
+      input.value = '';
+      savePacking();
+      renderPacking();
+      showToast('✅ 已加入個人打包清單！');
+    }
+
+    function resetPackingChecks() {
+      packingItems.forEach(i => i.done = false);
+      savePacking();
+      renderPacking();
+      showToast('↺ 已重設所有勾選狀態');
+    }
+
+    function copyUnpackedToLine() {
+      const unpacked = packingItems.filter(i => !i.done);
+      if (unpacked.length === 0) {
+        showToast('🎉 太棒了！你已經全部打包完成！');
+        return;
+      }
+      let lines = ['🧳 2027 九州×關西 個人尚未打包清單：'];
+      Object.keys(PACKING_CAT_META).forEach(catKey => {
+        const list = unpacked.filter(i => i.cat === catKey);
+        if (list.length > 0) {
+          lines.push(`\n${PACKING_CAT_META[catKey].title}`);
+          list.forEach(i => lines.push(`☐ ${i.text}`));
+        }
+      });
+      copyTextFallback(lines.join('\n'), `📋 已複製 ${unpacked.length} 項未帶物品，可直接貼到 LINE！`);
+    }
+
+    // 捲動顯示回到頂部按鈕
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 420;
+      const btn = document.getElementById('back-to-top');
+      btn.classList.toggle('opacity-0', !show);
+      btn.classList.toggle('pointer-events-none', !show);
+      btn.classList.toggle('translate-y-3', !show);
+    }, { passive: true });
+
+    // 初始化
+    renderItinerary();
+    renderCoupons();
+    loadPacking();
+    fetchTripWeather(false);
+  </script>
+</body>
+</html>
